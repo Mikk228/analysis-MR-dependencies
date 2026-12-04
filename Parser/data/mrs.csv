@@ -1,0 +1,579 @@
+﻿iid;title;state;author;created_at;merged_at;source_branch;target_branch
+578;Apps: Show background apps;opened;jojo2357;2026-11-30T05:22:35.122Z;;398-background-apps;main
+577;Translations update from Hosted Weblate;merged;weblate;2026-11-27T22:47:29.927Z;2026-12-01T06:40:45.619Z;weblate-mission-center-mission-center;main
+576;GUI: Small UI stuff;merged;jlo62;2026-11-27T19:00:04.926Z;2026-11-29T07:40:46.118Z;smoll-ui-stoof;main
+575;Draft: app: Add Qt frontend;opened;kicsyromy;2026-11-26T11:47:04.161Z;;qt-frontend;main
+574;i18n: Fix up translation infrastructure and add Romanian;merged;kicsyromy;2026-11-26T09:44:35.683Z;2026-11-26T11:11:54.354Z;update-translations;main
+573;ci: Fix AppImage builds;merged;kicsyromy;2026-11-23T03:40:41.397Z;2026-11-23T06:20:42.529Z;fix-appimage-build;main
+572;first-run-dialog: Make it more robust for Flatpak, AppImage and Snap;merged;kicsyromy;2026-11-18T04:51:09.769Z;2026-11-20T17:54:51.725Z;first-run-dialog-fixes;main
+571;performance_page: automatically select late-probed devices on startup once they finish loading;opened;Daveofthecave;2026-11-16T23:31:36.782Z;;fix/late-device-autoselect;main
+570;window: prevent unexpected Devices sidebar auto-collapse when dragging and remember visibility on restart;closed;Daveofthecave;2026-11-16T23:22:57.100Z;;fix/sidebar-visibility-persistence;main
+569;performance_page: update sidebar sort order immediately when dragging devices;closed;Daveofthecave;2026-11-16T22:40:10.018Z;;fix/sidebar-reorder-sync;main
+568;Translations update from Hosted Weblate;merged;weblate;2026-11-15T20:51:42.351Z;2026-11-25T10:02:23.893Z;weblate-mission-center-mission-center;main
+567;Memory: fix memory graph displaying;merged;jlo62;2026-11-14T10:29:29.056Z;2026-11-25T09:51:29.362Z;566-fix_memory_graphs;main
+566;Show free swap instead of total as available;closed;eduhoribe;2026-11-05T16:07:53.377Z;;main;main
+565;flatpak: Add nightly Flatpak repo and update CI;merged;kicsyromy;2026-11-03T07:49:27.257Z;2026-11-03T08:16:52.814Z;flatpak-repo;main
+564;ci: Add nightly builds;merged;kicsyromy;2026-11-02T11:59:21.696Z;2026-11-02T12:23:31.261Z;nightly-build;main
+563;doc: Update README and split out build instructions;merged;kicsyromy;2026-10-26T03:43:50.839Z;2026-10-26T08:49:52.004Z;clean-up-readme;main
+562;build: Update to latest Rust and LLVM;merged;kicsyromy;2026-10-25T18:43:15.986Z;2026-10-26T08:22:46.611Z;update-compiler-toolchain;main
+561;deps: Update dependencies and implement code adaptations;merged;kicsyromy;2026-10-25T17:47:15.616Z;2026-10-26T07:58:26.876Z;update-dependencies;main
+560;apps: Small fixes for Tree View toggle and async app icons;merged;kicsyromy;2026-10-25T15:03:35.801Z;2026-10-26T07:21:47.924Z;misc-fixes;main
+559;Draft: npu: Add NPU performance page;opened;geniusss87;2026-10-24T12:25:03.726Z;;npu-support;main
+558;gpu: Avoid waking runtime-suspended GPUs during refresh;opened;kicsyromy;2026-10-18T14:13:33.526Z;;30-avoid-waking-gpu;main
+557;gpu: Update NVTop to latest `master`;merged;kicsyromy;2026-10-17T11:19:34.173Z;2026-10-18T04:02:09.761Z;554-update-nvtop;main
+556;magpie: Update magpie with network adapter temperature;merged;btrvodka;2026-10-06T21:21:26.047Z;2026-11-03T13:13:01.965Z;network-adapter-temperature;main
+555;Translations update from Hosted Weblate;merged;weblate;2026-10-05T02:01:58.174Z;2026-10-25T15:08:49.559Z;weblate-mission-center-mission-center;main
+554;app: Move system info button further to the right;merged;jlo62;2026-10-04T10:28:45.201Z;2026-10-07T05:59:42.450Z;move-info-button-no2;main
+553;network: Show proper names for Intel Wi-Fi chips;opened;kicsyromy;2026-10-01T07:50:21.810Z;;553-wifi-product-name;main
+552;app: Move system info button to the right;merged;jlo62;2026-09-27T08:23:44.740Z;2026-09-27T14:54:44.481Z;move-info-button;main
+551;apps-page: Add option to disable the process tree;merged;LiAlH4qwq;2026-09-26T10:46:14.240Z;2026-10-25T09:43:05.123Z;flat-process-list;main
+550;app: Decode application icons on a background thread;merged;kicsyromy;2026-09-22T03:58:53.561Z;2026-10-07T05:58:03.712Z;547-startup-freeze;main
+549;app: Decode application icons on a background thread;closed;utlark;2026-09-19T17:59:00.553Z;;fix/547-startup-freeze;main
+548;Icons: Move loads to background thread;closed;jojo2357;2026-09-19T17:07:22.478Z;;547-icons;main
+547;app: Reduce activity while the window is hidden;merged;kicsyromy;2026-09-08T08:18:45.711Z;2026-09-21T08:26:02.545Z;479-reduce-activity-when-hidden;main
+546;ci: Run Mission Center tests;merged;kicsyromy;2026-09-08T03:30:09.248Z;2026-09-08T04:09:38.807Z;ci_tests;main
+545;cpu: Allow for dynamic number of CPU cores;merged;kicsyromy;2026-09-06T03:33:29.391Z;2026-09-07T15:12:50.854Z;542-cpu-core-count-mismatch;main
+544;Translations update from Hosted Weblate;merged;weblate;2026-09-02T07:51:41.837Z;2026-09-22T03:21:18.759Z;weblate-mission-center-mission-center;main
+543;gpu: Fix GPU detection for non-PCI devices;merged;kicsyromy;2026-08-24T04:57:10.985Z;2026-08-27T08:58:14.666Z;538-non-pci-gpus;main
+542;performance_page: Fix duplicated partition mount points;merged;kicsyromy;2026-08-21T01:57:29.188Z;2026-08-21T07:06:28.949Z;fix_partition_duplication;main
+541;Performace Page: Add label wrapping;merged;jojo2357;2026-08-07T05:45:03.726Z;2026-08-09T12:40:00.534Z;530-label-wrapping;main
+540;CICD: optimize runner sizes;opened;jojo2357;2026-08-06T05:02:51.539Z;;testing-pipelines;main
+539;CICD: improve version reporting;merged;jojo2357;2026-08-05T05:04:52.295Z;2026-08-10T01:56:34.855Z;521-build-improvements;main
+538;performance_page: Fix sidebar ordering and visibility;merged;jojo2357;2026-08-05T02:21:09.282Z;2026-09-08T03:12:30.728Z;sidebar-ordering;main
+537;remove sidebar animation during switch to Performance page;merged;rmakarov94;2026-08-01T22:15:46.841Z;2026-09-06T03:16:07.663Z;main;main
+536;Translations update from Hosted Weblate;merged;weblate;2026-07-26T13:02:02.693Z;2026-08-24T05:04:17.653Z;weblate-mission-center-mission-center;main
+535;docs: Update README with new AppImage links and dependencies;merged;kicsyromy;2026-07-26T05:38:37.227Z;2026-07-26T06:49:02.212Z;docs-update-readme-with-new;main
+534;Translations update from Hosted Weblate;merged;weblate;2026-07-24T02:01:51.522Z;2026-07-26T04:04:32.542Z;weblate-mission-center-mission-center;main
+533;app: Bump version to 1.2.0;merged;kicsyromy;2026-07-23T02:27:14.267Z;2026-07-23T03:36:09.915Z;app-bump-version-to-1-2-0;main
+532;app: Refactor AboutSystemDialog and FirstRunDialog;merged;kicsyromy;2026-07-21T04:25:32.665Z;2026-07-22T05:56:10.642Z;app-refactor-aboutsystemdialog;main
+531;app: Update Cargo dependencies;merged;kicsyromy;2026-07-21T02:50:39.541Z;2026-07-22T04:29:32.715Z;app-update-cargo-dependencies;main
+530;demote xdg log level;merged;jojo2357;2026-07-20T20:52:30.505Z;2026-07-21T05:58:36.409Z;feature-xdg-verbosity;main
+529;magpie: Bind IPC socket as early as possible;merged;kicsyromy;2026-07-20T07:20:50.625Z;2026-07-22T03:23:41.972Z;load-everything-async;main
+528;magpie: Update magpie to latest `main`;merged;kicsyromy;2026-07-19T11:13:45.199Z;2026-07-19T11:40:49.652Z;update-magpie;main
+527;cpu: Ensure core count is always at least 1 to prevent potential crashes;merged;kicsyromy;2026-07-19T07:49:43.887Z;2026-07-19T11:10:57.110Z;cpu-ensure-core-count-is-always;main
+526;table_view: Fix crash on start-up on certain machines;merged;kicsyromy;2026-07-19T03:07:22.515Z;2026-07-19T07:48:49.416Z;table-view-fix-crash-on-start-up;main
+525;disks: Show the highest, instead of average, usage in the Apps page header;merged;kicsyromy;2026-07-16T06:33:32.965Z;2026-07-17T03:01:16.303Z;disks-show-the-highest-instead;main
+524;ci: Update to Rust 1.96.1;merged;kicsyromy;2026-07-16T03:31:40.991Z;2026-07-16T03:59:52.900Z;ci-update-to-rust-1-96-1;main
+523;Translations update from Hosted Weblate;merged;weblate;2026-07-14T07:02:14.810Z;2026-07-21T07:55:24.526Z;weblate-mission-center-mission-center;main
+522;ci: Update Ubuntu build image to 26.04;merged;kicsyromy;2026-07-13T05:19:18.441Z;2026-07-13T06:08:24.659Z;ci-update-ubuntu-build-image-to;main
+521;ui: Reverse loading shimmer direction;merged;kicsyromy;2026-07-13T04:57:58.618Z;2026-07-13T05:23:47.717Z;ui-reverse-loading-shimmer;main
+520;Translations update from Hosted Weblate;merged;weblate;2026-07-12T16:44:23.022Z;2026-07-14T03:34:26.588Z;weblate-mission-center-mission-center;main
+519;table_view: Improve context menu anchor handling and gesture installation;merged;kicsyromy;2026-07-11T15:15:46.490Z;2026-07-11T15:42:26.179Z;table-view-improve-context-menu;main
+518;po: Update translation strings;merged;kicsyromy;2026-07-11T03:21:05.897Z;2026-07-11T03:47:43.866Z;update-po;main
+517;Fix SSD usage, icon-cache data race, app grouping, and gatherer robustness;opened;snownotfound;2026-07-06T13:18:26.450Z;;macos-fixes-thread-counts-app-grouping;main
+516;packaging: Update Rust and Clang to their latest upstream versions;merged;kicsyromy;2026-07-02T08:16:43.524Z;2026-07-02T10:33:43.863Z;packaging-update-rust-and-clang;main
+515;gpu: Update NVTOP to the latest version;merged;kicsyromy;2026-07-02T03:49:34.838Z;2026-07-02T04:26:35.235Z;gpu-update-nvtop-to-the-latest;main
+514;disks: Fix mount point icon being black in dark mode;merged;kicsyromy;2026-07-01T03:44:45.536Z;2026-07-01T04:11:27.295Z;disks-fix-mount-point-icon-being;main
+513;Translations update from Hosted Weblate;merged;weblate;2026-06-29T05:01:37.754Z;2026-07-11T03:07:11.148Z;weblate-mission-center-mission-center;main
+512;add `patchelf`;merged;Samueru-sama;2026-06-22T22:04:34.953Z;2026-06-24T05:00:26.840Z;patch-1;main
+511;app: Replace sidebar-toggle-right with flipped sidebar-toggle-left;merged;jlo62;2026-06-16T14:15:46.910Z;2026-07-14T04:08:31.482Z;fix-small-stuff;main
+510;Info popup improvements;merged;jlo62;2026-06-16T08:59:13.964Z;2026-07-12T18:19:16.169Z;info_popup_improvements;main
+509;Add pause on ctrl key press;merged;jlo62;2026-06-08T09:53:30.546Z;2026-07-13T04:02:47.986Z;413-add-ctrl-pause;main
+508;apps: Fix blurry application icons on HiDPI displays;merged;kicsyromy;2026-06-01T06:34:33.785Z;2026-06-03T08:37:58.079Z;blurry-icons-hidpi;main
+507;widgets: Add a shimmer placeholder shown while data loads;merged;kicsyromy;2026-06-01T06:34:27.133Z;2026-06-24T05:32:31.727Z;animated-loading-placeholder;main
+506;app: Alleviate stuttering on application startup and use alternative loading;merged;kicsyromy;2026-06-01T06:34:21.105Z;2026-06-24T05:03:54.406Z;app-aliviate-stuttering-on;main
+505;graphs: Extract GraphWidget into a separate crate;merged;kicsyromy;2026-05-23T06:03:12.590Z;2026-08-24T03:36:48.795Z;extract_graph_widget;main
+504;cpu: Add a second graph that can show temperature, power draw or CPU frequency;merged;jlo62;2026-05-21T11:37:21.530Z;2026-06-01T17:31:46.714Z;cpu-second-graph;main
+503;GPU: make middle graph choosable;merged;jlo62;2026-05-20T17:18:37.181Z;2026-06-24T07:54:08.627Z;switch-gpu-graph;main
+502;Info page: move popup to its own tab;closed;jlo62;2026-05-15T08:01:04.032Z;;info_page;main
+501;Battery: Add rounding and vertical line count;merged;jlo62;2026-05-11T11:22:29.853Z;2026-05-16T03:54:39.506Z;vertical_lines_battery;main
+500;graphs: Animation and rendering fixes;merged;kicsyromy;2026-05-10T06:49:21.018Z;2026-05-16T10:22:47.715Z;graph-widget-small-fixes;main
+499;Graphs: Globalize graph offset;merged;jojo2357;2026-05-07T21:34:46.866Z;2026-05-10T03:16:52.397Z;feature-graph-improvements;main
+498;build: use release profile by default;merged;jlo62;2026-05-07T15:23:26.030Z;2026-05-08T03:06:17.283Z;meson-buildtype-default;main
+497;chore: update gitattributes;merged;jojo2357;2026-05-05T18:32:12.256Z;2026-05-08T03:10:53.034Z;gitattributes;main
+496;processes: Use hybrid PSS approximation for memory usage;merged;kicsyromy;2026-05-04T02:50:56.432Z;2026-05-06T02:50:54.887Z;hybrid_pss;main
+495;Translations update from Hosted Weblate;merged;weblate;2026-05-03T20:38:20.585Z;2026-06-24T06:31:03.563Z;weblate-mission-center-mission-center;main
+494;magpie: Fix clippy warnings in Magpie;merged;kicsyromy;2026-05-02T11:34:17.792Z;2026-05-03T06:54:18.108Z;magpie-fix-clippy-warnings-in;main
+493;Disks: Correct disk ejectable;merged;jojo2357;2026-04-28T16:31:42.924Z;2026-04-30T05:33:33.191Z;509-ejections;main
+492;Apps & Processes: Support sending signals requiring elevation;merged;jojo2357;2026-04-27T16:14:43.310Z;2026-04-30T09:18:22.743Z;204-roots;main
+491;Services: Improve icons reliability;merged;jojo2357;2026-04-27T13:10:29.039Z;2026-04-30T03:58:28.734Z;service-icons-faster;main
+490;Translations update from Hosted Weblate;merged;weblate;2026-04-26T19:10:04.895Z;2026-05-01T04:31:04.530Z;weblate-mission-center-mission-center;main
+489;doc: Update readme with cloning instructions;merged;MingFei2001;2026-04-21T13:15:59.182Z;2026-04-26T05:44:16.155Z;main;main
+488;GPU: Show graph total memory in absense of GTT;merged;jlo62;2026-04-21T07:47:42.896Z;2026-04-22T22:09:05.382Z;506-fix-memory-readings-gpu;main
+487;Table View: Add double clicking toggles item collapse;merged;jojo2357;2026-04-20T23:23:34.157Z;2026-04-23T07:17:42.404Z;280-double-tap;main
+486;table_view: Allow collapsing and expanding rows using left and right arrows;merged;jojo2357;2026-04-20T21:55:50.136Z;2026-04-23T04:48:37.996Z;164-i-mean-it;main
+485;apps: Improve app detection;merged;kicsyromy;2026-04-17T12:53:00.469Z;2026-04-24T18:05:47.140Z;improve-app-detection;main
+484;cpu: Fix CPU usage spikes when system is idle;merged;kicsyromy;2026-04-15T05:43:32.577Z;2026-04-28T09:08:46.174Z;cpu-fix-core-usage-spikes-when;main
+483;memory: Treat ZFS ARC as free memory;merged;kicsyromy;2026-04-14T03:54:47.662Z;2026-04-16T06:10:36.501Z;memory-treat-zfs-arc-as-free;main
+482;disks: Fix SMART dialog so that it properly adapts to narrow widths;merged;kicsyromy;2026-04-13T05:13:07.521Z;2026-04-15T05:18:53.730Z;disks-fix-smart-dialog-not;main
+481;app: Update to GNOME 50 platform and libraries;merged;kicsyromy;2026-04-10T04:05:00.126Z;2026-04-10T06:18:12.800Z;app-update-to-gnome-50-platform;main
+480;preferences: Add toogles to enable or disable individual network types;merged;kicsyromy;2026-04-05T04:37:24.690Z;2026-04-08T13:03:23.968Z;preferences-add-toogle-to-enable;main
+479;Translations update from Hosted Weblate;merged;weblate;2026-04-04T07:58:43.281Z;2026-04-25T06:49:47.078Z;weblate-mission-center-mission-center;main
+478;performance: Allow disabling entire device categories;merged;kicsyromy;2026-04-01T03:27:04.984Z;2026-04-08T12:24:31.735Z;performance-allow-disabling;main
+477;preferences: Refactor and redesign preferences dialog;merged;kicsyromy;2026-03-30T03:21:16.396Z;2026-03-30T11:39:27.359Z;preferences-refactor-and;main
+476;app: Add `--app-id`/`-a` to enable setting custom application IDs;merged;kicsyromy;2026-03-29T08:43:03.108Z;2026-03-29T09:10:47.198Z;app-add-app-id-a-to-enable;main
+475;apps: Replace per-process shared memory with swap;merged;jlo62;2026-03-14T19:05:15.533Z;2026-03-17T04:17:59.451Z;per-process-swap;main
+474;processes: Use PSS memory instead of RSS when available;closed;kdedev;2026-03-10T21:41:05.395Z;;processes/use-pss-memory;main
+473;Translations update from Hosted Weblate;merged;weblate;2026-03-10T20:10:04.421Z;2026-03-29T07:51:47.403Z;weblate-mission-center-mission-center;main
+472;Add --app-id / -a flag to set custom application ID;closed;kdedev;2026-03-09T02:15:20.031Z;;496-window-class;main
+471;cpu: Fix L3 and L4 cache sizes when using SNC-like CPU topologies;merged;kicsyromy;2026-03-08T14:30:38.422Z;2026-03-09T12:29:36.177Z;magpie-fix-l3-and-l4-cache-sizes;main
+470;magpie: Update to latest Magpie and latest NVTOP;merged;kicsyromy;2026-03-08T06:52:34.275Z;2026-03-08T09:22:09.266Z;magpie-update-to-latest-magpie;main
+469;magpie: Update Magpie to latest version;merged;kicsyromy;2026-03-07T14:09:03.666Z;2026-03-07T17:03:59.862Z;magpie-update-magpie-to-latest;main
+468;build: Update Rust to 1.94.0;merged;kicsyromy;2026-03-07T11:29:17.224Z;2026-03-07T11:58:55.761Z;build-update-rust-to-1-94-0;main
+467;build: Update crate dependencies;merged;kicsyromy;2026-03-07T06:56:50.106Z;2026-03-07T16:31:33.059Z;build-update-crate-dependencies;main
+466;flatpak: Remove dependencies provided by the GNOME runtime;merged;kicsyromy;2026-03-07T05:58:10.102Z;2026-03-07T06:51:14.714Z;update-flatpak-manifest;main
+465;build: Remove `skip-codegen` option and feature;merged;kicsyromy;2026-03-07T04:16:31.402Z;2026-03-07T06:11:30.772Z;remove-skip-codegen;main
+464;Add first run dialog and setup script;merged;jlo62;2026-02-23T12:38:32.752Z;2026-03-03T05:05:53.498Z;first-run-dialog;main
+463;build: Refactor AppImage and Snap builds;merged;kicsyromy;2026-02-22T03:53:44.659Z;2026-02-24T05:48:38.698Z;retool_appimage_snap;main
+462;Translations update from Hosted Weblate;merged;weblate;2026-02-20T11:10:05.470Z;2026-03-08T08:54:03.704Z;weblate-mission-center-mission-center;main
+461;Add optional startup benchmark instrumentation;closed;kdedev;2026-02-20T03:03:21.009Z;;benchmark-instrumentation;main
+460;Draft: Startup performance optimizations;closed;kdedev;2026-02-18T03:18:03.674Z;;startup-optimizations;main
+459;Add left/right arrow keys to expand/collapse tree rows;closed;kdedev;2026-02-17T07:55:49.051Z;;164-arrow-keys-expand-collapse;main
+458;Add column visibility toggle via header context menu;closed;kdedev;2026-02-17T07:49:55.046Z;;419-column-visibility;main
+457;Suspend UI updates when window is not visible;closed;kdedev;2026-02-17T06:53:33.432Z;;479-suspend-updates-when-hidden;main
+456;Add Enabled column to Services tab;closed;kdedev;2026-02-17T06:35:16.559Z;;495-services-enabled-column;main
+455;Batch model updates, fix startup hang, faster magpie connection;closed;kdedev;2026-02-16T12:01:17.190Z;;464-batch-model-updates;main
+454;Fix app detection for wrapper-script apps (Brave, Signal, etc.);closed;kdedev;2026-02-16T10:10:16.339Z;;app-detection-startupwmclass;main
+453;Add flat process list view with toggle button on Apps page;closed;kdedev;2026-02-16T10:10:00.571Z;;flat-process-list;main
+452;Flat process list view + fix app detection for wrapper-script apps;closed;kdedev;2026-02-16T08:46:34.725Z;;flat-process-list-and-app-detection;main
+451;Apps Page: Add Option to gray out zeroes;merged;jlo62;2026-01-23T20:07:55.303Z;2026-02-21T07:38:33.823Z;grayed-out-zeroes;main
+450;magpie: Add `app-rummage` crate as a Git submodule;merged;kicsyromy;2026-01-22T04:15:10.499Z;2026-01-22T07:13:40.496Z;453-app-rummage-submodule;main
+449;Graphs: Seperate rounding from scaling;merged;jojo2357;2026-01-17T07:24:32.204Z;2026-04-08T04:02:11.839Z;graph-rounding-api;main
+448;Memory: Add compression statistics display;merged;timatgca;2026-01-14T05:49:54.997Z;2026-01-21T05:19:52.536Z;feature/zram-zswap-compression-stats;main
+447;app: Fix searching and filtering in Apps and Services pages;merged;kicsyromy;2026-01-11T05:16:24.101Z;2026-03-07T06:53:22.257Z;fix-searching-filtering;main
+446;TreeView: Centralize icons to reduce overhead;merged;jojo2357;2026-01-09T23:16:14.551Z;2026-01-18T07:25:05.569Z;479-suspent;main
+445;Disks: Fix graphing inconsitency;merged;jojo2357;2026-01-09T06:30:16.118Z;2026-01-09T07:05:21.915Z;fix-disk-graphs;main
+444;CI: Add check if magpie is on main or not;opened;jojo2357;2026-01-08T19:04:42.575Z;;pipeline-magpie-main;main
+443;CPU: Add hwmon dir used by steam;merged;jojo2357;2026-01-08T18:46:24.390Z;2026-01-08T21:17:55.361Z;steamdeck;main
+442;Services: Explicitly clear stats when no children present;merged;jojo2357;2026-01-08T18:43:54.716Z;2026-01-08T19:43:43.742Z;473-clearing-empty;main
+441;Services: Update Desktop File to Reflect Service Capability;merged;jojo2357;2026-01-08T10:36:03.788Z;2026-01-17T00:59:08.134Z;471-desktop-file;main
+440;app: Remove unused variables and functions;merged;kicsyromy;2026-01-07T09:25:47.011Z;2026-01-07T10:01:47.845Z;fix-warnings;main
+439;App: Add/rebind shortcuts;merged;jlo62;2026-01-05T17:26:47.918Z;2026-01-07T09:19:15.968Z;shortcuts;main
+438;Translations update from Hosted Weblate;merged;weblate;2025-12-25T13:00:39.180Z;2026-02-20T04:29:17.100Z;weblate-mission-center-mission-center;main
+437;Apps: Fix Race Condition;merged;jojo2357;2025-12-07T22:01:46.084Z;2025-12-07T22:41:32.865Z;fix-app-api;main
+436;Add battery information;merged;jlo62;2025-12-03T21:03:34.971Z;2026-02-18T03:37:01.358Z;28-battery;main
+435;Draft: add simple link in about page;closed;jlo62;2025-11-28T08:06:02.262Z;;add_wiki;main
+434;fix compiling on main;closed;jlo62;2025-11-27T10:09:17.567Z;;quickfix_frontend_unfinished_icons;main
+433;Translations update from Hosted Weblate;merged;weblate;2025-11-24T16:51:33.478Z;2025-12-16T10:13:16.755Z;weblate-mission-center-mission-center;main
+432;ci: Clean up rules around when full builds are run;merged;jojo2357;2025-11-19T21:25:54.895Z;2025-11-20T04:06:43.061Z;feature-fix-pipelines;main
+431;Apps: Port icons over to new api endpoint;merged;jojo2357;2025-11-19T21:02:12.353Z;2025-12-06T16:07:42.290Z;466-api-ify;main
+430;services: lookup icons and send as bytes;merged;jojo2357;2025-11-19T06:21:10.702Z;2025-11-27T22:32:56.348Z;466-more-bytes;main
+429;Apps: Prefer sending bytes over path;merged;jojo2357;2025-11-19T01:26:16.658Z;2025-11-27T20:51:15.790Z;466-icon-extraction;main
+428;repo: Update Issue Templates;merged;jojo2357;2025-11-18T17:29:40.350Z;2025-11-19T03:50:18.136Z;feature-issue-templates;main
+427;TableView: Move setup to construction;merged;jojo2357;2025-11-18T16:09:41.977Z;2026-01-09T07:06:39.185Z;464-suck-less;main
+426;magpie: Bump version numbers to 1.1.1;merged;kicsyromy;2025-11-18T09:21:27.821Z;2025-11-18T10:08:15.268Z;update_to_v1.1.1;v1.1.1
+425;cpu: Add visual indicator for BogoMIPS speed fallback;merged;bleys1;2025-11-15T00:57:34.411Z;2025-11-18T06:35:44.067Z;fix/bogomips-fallback-display;main
+424;services: Fix application being blocked for several seconds at startup;closed;kicsyromy;2025-11-14T15:54:31.336Z;;slow_services_startup;v1.1.1
+423;Translations update from Hosted Weblate;merged;weblate;2025-11-12T17:52:27.793Z;2025-11-20T03:21:26.525Z;weblate-mission-center-mission-center;main
+422;app: Update release notes for v1.1.0;merged;kicsyromy;2025-11-11T07:34:05.949Z;2025-11-11T10:28:55.265Z;release_1.1.0;main
+421;gpu: Fix missing Vulkan and OpenGL information;merged;kicsyromy;2025-11-09T14:51:34.752Z;2025-11-09T15:28:14.186Z;fix_vk_gl_info;main
+420;services: Set minimum size for ServiceDetailsDialog;merged;kicsyromy;2025-11-08T16:48:41.795Z;2025-11-08T17:56:56.820Z;service_dtails_dialog_min_size;main
+419;services: Fix right-clicking any item would select the first item in the list;merged;kicsyromy;2025-11-08T11:49:51.777Z;2025-11-08T11:50:04.569Z;fix_services_right_click;main
+418;services: Fix Snap package issues;merged;kicsyromy;2025-11-08T08:14:29.759Z;2025-11-08T08:51:10.207Z;snap_services_fixes;main
+417;apps/services: Set a minimum size for the Name column;merged;kicsyromy;2025-11-06T07:30:28.788Z;2025-11-06T08:05:43.120Z;set_minimum_size_name_column;main
+416;Translations update from Hosted Weblate;merged;weblate;2025-11-05T18:51:33.731Z;2025-11-06T10:24:39.662Z;weblate-mission-center-mission-center;main
+415;services: Add keyboard shortcut to start service;merged;kicsyromy;2025-11-04T11:27:49.591Z;2025-11-04T12:03:09.719Z;add_service_start_shortcut;main
+414;app: Update to AdwShortcutsDialog;merged;kicsyromy;2025-11-04T04:46:10.611Z;2025-11-04T05:56:48.336Z;fix_shortcuts;main
+413;disks: Send None for the disk temperature if the value is absolute 0;merged;jojo2357;2025-11-03T16:38:01.577Z;2025-11-07T10:07:34.143Z;455-better-0;main
+412;apps/services: Rename ColumnViewFrame to TableView;merged;kicsyromy;2025-11-03T06:51:55.519Z;2025-11-03T15:20:31.016Z;rename_column_view_frame;main
+411;sundry: Bump application version to 1.1.0;merged;kicsyromy;2025-11-02T15:35:52.667Z;2025-11-02T16:30:28.387Z;bump_version;main
+410;sundry: Update build instructions in the README;merged;kicsyromy;2025-11-02T15:22:45.036Z;2025-11-02T16:00:20.640Z;build_instructions;main
+409;sundry: Add donation links to Flatpak and README;merged;kicsyromy;2025-11-02T11:27:43.364Z;2025-11-02T12:10:06.665Z;add_donation_link;main
+408;services: Fix services not showing up on OpenRC-based systems;merged;kicsyromy;2025-11-02T09:18:10.685Z;2025-11-02T10:46:57.725Z;fix_openrc;main
+407;services: Allow service management in Snap builds;merged;kicsyromy;2025-10-30T05:56:44.958Z;2025-10-30T06:33:11.295Z;cleanup_services;main
+406;services: Try to fix enabling and disabling services;merged;kicsyromy;2025-10-29T15:47:08.920Z;2025-10-30T05:42:17.626Z;cleanup_services;main
+405;build: use alternative Blueprint download URL;merged;kicsyromy;2025-10-28T14:55:37.436Z;2025-10-29T08:21:30.027Z;fix_blueprint_compilation;main
+404;services: Split user and system services into separate calls;merged;kicsyromy;2025-10-28T05:15:47.337Z;2025-10-28T11:03:20.857Z;cleanup_services;main
+403;Translations update from Hosted Weblate;merged;weblate;2025-10-20T04:56:56.266Z;2025-11-02T11:19:01.449Z;weblate-mission-center-mission-center;main
+402;Update Turkish translation;closed;yakushabb;2025-10-18T20:11:31.507Z;;update-turkish;main
+401;potfiles: Remove missing file;merged;yakushabb;2025-10-18T20:09:27.460Z;2025-10-26T15:53:23.471Z;fix-potfiles;main
+400;services: Use a hashed dbus object path as a unique service id;merged;kicsyromy;2025-10-18T10:24:40.963Z;2025-10-27T17:55:29.544Z;cleanup_services;main
+399;appimage: Fix improper column header alignment in Apps and Services;merged;kicsyromy;2025-10-10T06:56:38.259Z;2025-10-10T12:46:07.632Z;fix_columns_appimage;main
+398;apps/services: Bring back missing context menu;merged;kicsyromy;2025-10-06T04:23:27.796Z;2025-10-10T03:59:04.203Z;fix_context_menu;main
+397;performance: Overhaul graphing backend;merged;jojo2357;2025-10-05T23:35:19.735Z;2025-12-08T03:46:20.766Z;142-stacked-area;main
+396;fans: Improve custom configuration;merged;kicsyromy;2025-10-04T11:16:00.541Z;2025-10-04T11:53:24.010Z;fans_improve_cfg;main
+395;Translations update from Hosted Weblate;merged;weblate;2025-10-03T17:02:22.050Z;2025-10-12T03:48:07.818Z;weblate-mission-center-mission-center;main
+394;apps/services: Increase column witdh to avoid unwanted layout shift;merged;kicsyromy;2025-10-03T03:29:19.937Z;2025-10-03T03:42:32.245Z;apps_page_stop_jumping;main
+393;Settings: Simplify settings sample range;opened;jojo2357;2025-10-03T01:40:01.078Z;;439-improve-settings;main
+392;Translations update from Hosted Weblate;merged;weblate;2025-10-02T13:02:28.041Z;2025-10-02T15:55:33.256Z;weblate-mission-center-mission-center;main
+391;about: Fix slow icon lookup;merged;jojo2357;2025-10-02T07:28:03.973Z;2025-10-04T08:09:02.498Z;fix-about-icon;main
+390;ui: Adjust labels in the Performance page;merged;kicsyromy;2025-10-02T06:50:14.983Z;2025-10-03T03:23:42.495Z;438_columns_cut_off;main
+389;services: Fix user actions backend;merged;jojo2357;2025-10-02T06:40:19.721Z;2025-10-02T16:29:01.826Z;fix-user-service-actions;main
+388;magpie: Update app-rumage to 0.2.9;merged;kicsyromy;2025-10-02T04:10:35.357Z;2025-10-02T04:48:35.519Z;magpie_update_app_rumage;main
+387;services: Minor corrections;merged;jojo2357;2025-10-01T23:51:22.277Z;2025-10-02T06:39:10.702Z;fix-service-dialog;main
+386;po: Update translation strings;merged;kicsyromy;2025-10-01T11:50:13.856Z;2025-10-01T12:06:09.185Z;update_translation_strings;main
+385;Disks: show partition data;merged;jojo2357;2025-09-30T15:57:48.250Z;2026-06-25T06:06:37.074Z;320-disk-partition-data;main
+384;services: make filtering additive;merged;kicsyromy;2025-09-30T13:14:13.513Z;2025-10-01T03:30:03.516Z;services_ui_tweaks;main
+383;app: Don't modify XDG_DATA_DIRS environment variable;merged;jlo62;2025-09-29T11:18:58.895Z;2025-10-01T04:00:40.880Z;donttouchXDG_DATA_DIRS;main
+382;services: Show user services and unit file location;merged;jojo2357;2025-09-27T08:03:17.570Z;2025-10-01T09:04:23.637Z;443-user-services;main
+381;build: Update `clang` and `rustc` to latest stable version;merged;kicsyromy;2025-09-26T15:20:45.577Z;2025-09-26T15:58:18.806Z;update_clang_rustc;main
+380;deps: Bump all dependencies to their latest versions;merged;kicsyromy;2025-09-26T14:02:11.570Z;2025-09-27T06:58:03.684Z;bump_deps;main
+379;Translations update from Hosted Weblate;merged;weblate;2025-09-25T09:02:19.120Z;2025-10-01T11:34:09.514Z;weblate-mission-center-mission-center;main
+378;services: correct filter behavior;merged;jojo2357;2025-09-23T17:23:10.343Z;2025-09-26T04:28:11.876Z;feature-services-display-correctness;main
+377;services page: Use distinct memory settings;merged;jojo2357;2025-09-23T17:10:59.290Z;2025-09-25T13:41:28.752Z;feature-seperate-settings-namespaces;main
+376;magpie: Remove dependency to the Protobuf compiler;merged;kicsyromy;2025-09-23T08:44:30.347Z;2025-09-23T15:08:16.320Z;no_more_protobuf;main
+375;gpu: Fix missing shared memory usage on the memory graph;merged;jlo62;2025-09-23T06:09:27.545Z;2025-09-23T11:13:44.096Z;add-back-gtt-2;main
+374;services: Clear dead services;merged;jojo2357;2025-09-22T14:55:17.228Z;2025-09-23T06:18:41.104Z;feature-clear-dead-services;main
+373;flatpak: Update to GNOME 49 SDK and Platform;merged;kicsyromy;2025-09-22T04:07:54.594Z;2025-09-22T06:18:25.080Z;update_flatpak;main
+372;feature: reduce label formatter overhead;merged;jojo2357;2025-09-21T23:43:10.273Z;2025-09-22T05:18:04.578Z;feature-frontend-steamlining;main
+371;build: Use fixed versions for toml2json and cargo-c;merged;kicsyromy;2025-09-21T18:22:34.096Z;2025-09-21T18:58:08.402Z;fix_appimage;main
+370;cpu: Fix power draw reading when refresh interval is not 1s;merged;kicsyromy;2025-09-21T08:14:09.137Z;2025-09-21T15:41:30.423Z;update_magpie;main
+369;build: Update AppImage and Snap builds to latest GTK and libadwaita;merged;kicsyromy;2025-09-20T13:37:38.144Z;2025-09-21T08:46:04.903Z;update_portable_build;main
+368;disks: support cifs network drives;closed;jojo2357;2025-09-19T20:58:05.654Z;;421-cifs;main
+367;app: Add About System dialog;merged;jojo2357;2025-09-19T15:07:03.733Z;2025-10-01T11:29:13.596Z;81-about-system;main
+366;Translations update from Hosted Weblate;merged;weblate;2025-09-12T12:02:18.909Z;2025-09-20T13:43:00.372Z;weblate-mission-center-mission-center;main
+365;gpu: Update NVTOP to latest upstream commit;merged;kicsyromy;2025-09-07T09:12:45.053Z;2025-09-07T11:51:54.979Z;update_nvtop;main
+364;Services: Consolidate code sharing;merged;jojo2357;2025-09-02T21:31:33.839Z;2025-09-22T03:03:04.226Z;feature-services-code-sharing;main
+363;services: major refactor;closed;jojo2357;2025-08-27T18:16:28.597Z;;211-services-overhaul;main
+362;Translations update from Hosted Weblate;merged;weblate;2025-08-27T13:02:18.085Z;2025-09-07T09:11:01.579Z;weblate-mission-center-mission-center;main
+361;services: Add ability to quickly filter services based on their state;merged;jojo2357;2025-08-26T04:41:05.927Z;2025-09-17T03:51:28.768Z;feature-services-page-improvements;main
+360;services: Ensure service status is updated;merged;jojo2357;2025-08-26T03:45:22.260Z;2025-08-26T04:55:27.080Z;fix-services-no-update;main
+359;disks: Reduce CPU usage when fetching and updating data;merged;jojo2357;2025-08-21T23:51:03.214Z;2025-08-24T03:58:02.980Z;feature-disk-suck-less;main
+358;optimize cpufreq readings;closed;jlo62;2025-08-15T07:06:07.510Z;;cpu_freq_gatherer;main
+357;Cpu power draw;merged;jlo62;2025-08-13T12:54:01.275Z;2025-08-21T04:10:53.169Z;cpu_power_draw;main
+356;gpu: fix reading of max_link_{width,speed} and make reading current values more robust;merged;jlo62;2025-08-02T07:46:08.214Z;2025-08-03T09:02:41.310Z;fix_pcie_lanes;main
+355;Translations update from Hosted Weblate;merged;weblate;2025-07-27T17:06:51.419Z;2025-08-21T03:36:42.671Z;weblate-mission-center-mission-center;main
+354;Translations update from Hosted Weblate;merged;weblate;2025-07-12T00:02:14.509Z;2025-07-25T03:46:39.935Z;weblate-mission-center-mission-center;main
+353;Add Bazzite to preinstalled distro list;merged;renner0e;2025-07-04T22:12:50.347Z;2025-07-21T12:01:44.118Z;patch-1;main
+352;Translations update from Hosted Weblate;merged;weblate;2025-06-23T04:04:06.035Z;2025-07-03T03:43:34.844Z;weblate-mission-center-mission-center;main
+351;magpie: Update submodule commit ref to include nethogs 0.8.8 support;closed;RoguedBear;2025-06-11T17:29:01.929Z;;nethogs-0.8.8-support;main
+350;Translations update from Hosted Weblate;merged;weblate;2025-06-11T13:02:11.343Z;2025-06-19T03:57:11.781Z;weblate-mission-center-mission-center;main
+349;memory: Fix MemoryCompositionWidget tooltip offset;merged;kicsyromy;2025-06-07T04:18:32.021Z;2025-06-08T18:13:27.622Z;301-memory-composition-hover-tooltips-trigger-in-wrong-posititons;main
+348;drive: Make the sidebar, in the performance page, a separate widget;merged;jojo2357;2025-05-29T19:29:59.747Z;2025-06-12T03:10:23.977Z;410-drive-improvements;main
+347;fix(i18n): missing translation at app page;merged;nolddor;2025-05-29T19:03:13.448Z;2025-05-30T04:17:07.127Z;main;main
+346;gpu: Hide PCIe speed if not available;merged;jojo2357;2025-05-29T16:09:07.929Z;2025-05-30T05:27:05.545Z;416-gpu-speed;main
+345;fix(i18n): missing translation at preferences page;merged;nolddor;2025-05-27T18:12:10.262Z;2025-05-28T03:11:19.438Z;patch-2;main
+344;chore: add end year at copyright disclaimer;merged;nolddor;2025-05-27T17:35:25.184Z;2025-05-28T03:11:51.859Z;patch-1;main
+343;Translations update from Hosted Weblate;merged;weblate;2025-05-25T23:02:03.485Z;2025-06-09T10:11:36.612Z;weblate-mission-center-mission-center;main
+342;apps: Add ability to send various OS signals to processes;merged;jojo2357;2025-05-25T06:46:19.411Z;2025-06-11T02:44:16.154Z;387-signal-menu;main
+341;sundry: v1.0.2 - Update release notes and bump versions for packages;merged;kicsyromy;2025-05-25T05:22:07.607Z;2025-05-25T06:33:37.107Z;release-v1.0.2;main
+340;memory: Prevent overflow when calculating string offset;merged;kicsyromy;2025-05-25T04:00:14.398Z;2025-05-25T05:16:14.569Z;411-crash-overflow;main
+339;sundry: v1.0.1 - Update release notes and bump versions for packages;merged;kicsyromy;2025-05-24T11:45:23.620Z;2025-05-24T12:21:06.852Z;release-v1.0.1;main
+338;shortcuts: Update and clean up keyboard shortcuts;merged;kicsyromy;2025-05-24T08:14:02.704Z;2025-05-24T08:50:45.129Z;update_shortcuts;main
+337;Translations update from Hosted Weblate;merged;weblate;2025-05-22T17:02:02.316Z;2025-05-23T04:17:18.145Z;weblate-mission-center-mission-center;main
+336;Use a fixed version of Snapcraft on Ubuntu 24.04;merged;kicsyromy;2025-05-20T08:48:18.094Z;2025-05-20T09:20:18.770Z;fix_snap_build;main
+335;Translations update from Hosted Weblate;merged;weblate;2025-05-19T09:03:21.762Z;2025-05-21T06:14:50.353Z;weblate-mission-center-mission-center;main
+334;ci: Use GitLab inputs for pipeline variables;merged;jojo2357;2025-05-17T23:19:08.730Z;2025-10-11T05:55:43.501Z;feature-ci-inputs;main
+333;Centralize graph duration labels;merged;jojo2357;2025-05-17T22:56:10.489Z;2025-05-21T06:58:28.217Z;399-plural-better;main
+332;preferences consistency;merged;jojo2357;2025-05-17T17:59:06.061Z;2025-05-20T05:46:01.994Z;402-units;main
+331;fix: missing i18n;merged;nolddor;2025-05-17T09:13:45.830Z;2025-05-17T10:58:59.201Z;main;main
+330;fix settings page;merged;jlo62;2025-05-17T07:40:31.645Z;2025-05-17T07:55:13.928Z;jl2-small-fixes-1;main
+329;Fix Weblate translations;merged;kicsyromy;2025-05-17T04:59:08.453Z;2025-05-17T07:54:01.616Z;weblate_sync;main
+328;network: Show connection state in performance pages;merged;jojo2357;2025-05-16T22:41:52.070Z;2026-04-28T08:38:32.916Z;391-network-improvements;main
+327;manual translation update;merged;jojo2357;2025-05-16T20:43:07.644Z;2025-05-17T03:54:39.523Z;394-manual-update;main
+326;update potfiles list;merged;jojo2357;2025-05-16T19:44:09.721Z;2025-05-16T20:18:34.004Z;394-update-translations;main
+325;fix: formatted shows incorrect value at disk page;merged;nolddor;2025-05-16T19:29:57.001Z;2025-05-17T03:53:58.571Z;patch-1;main
+324;Change memory default base to 2;merged;jojo2357;2025-05-16T18:29:33.744Z;2025-05-17T03:52:01.093Z;385-change-default;main
+323;Reddit frozen drives;merged;jojo2357;2025-05-16T06:42:00.804Z;2025-05-19T08:49:15.805Z;reddit-frozen-drives;main
+322;Show total slots avail;merged;jojo2357;2025-05-13T20:28:11.219Z;2025-05-16T11:04:53.306Z;392-total-slots;main
+321;minor buggos;merged;jojo2357;2025-05-13T19:18:58.431Z;2025-05-14T06:01:30.312Z;390-healthy-smart;main
+320;increase version tolerance for `rust-ini` for packaging;merged;solomoncyj;2025-05-13T12:05:33.666Z;2025-05-14T02:47:44.754Z;patch-1;main
+319;Don't validate appstream metadata when running `meson test`;merged;kicsyromy;2025-05-13T05:07:31.047Z;2025-05-13T05:18:28.394Z;dont_validate_appstream;main
+318;refactor smart stuff;merged;jojo2357;2025-05-09T06:22:54.103Z;2025-05-14T05:02:55.541Z;388-nvme;main
+317;add magpie-types as wrokspace member;closed;solomoncyj;2025-05-07T13:10:40.758Z;;main;main
+316;Pcie max speed;merged;jlo62;2025-05-06T18:09:42.889Z;2025-05-14T05:02:11.284Z;pcie_max_speed;main
+315;Add keyboard shortcuts for Apps and Services pages;merged;kicsyromy;2025-05-06T09:39:32.676Z;2025-05-06T10:15:43.487Z;gnome-circle;main
+314;Translations update from Hosted Weblate;merged;weblate;2025-05-06T00:03:24.900Z;2025-05-19T07:18:52.388Z;weblate-mission-center-mission-center;main
+313;App is Mission Center, not MissionCenter;merged;jbicha;2025-05-04T18:10:28.025Z;2025-05-06T08:27:12.978Z;MissionCenterSpace;main
+312;Fans fix fan temp labels;merged;jlo62;2025-05-03T09:00:30.146Z;2025-05-08T03:20:02.484Z;fans-fix-fan-temp-labels;main
+311;Bytes first in settings;merged;erayrafet;2025-05-03T06:53:27.857Z;2025-05-03T08:07:59.875Z;Units-refactor;main
+310;Update release notes for 1.0;merged;kicsyromy;2025-05-02T11:05:44.601Z;2025-05-02T11:17:09.026Z;release_notes;main
+309;Small fixes;merged;kicsyromy;2025-05-01T17:58:11.877Z;2025-05-02T04:12:13.111Z;snap_fixes;main
+308;Translations update from Hosted Weblate;merged;weblate;2025-05-01T00:24:06.705Z;2025-05-02T08:19:36.581Z;weblate-mission-center-mission-center;main
+307;Make units highly configurable;merged;jojo2357;2025-04-29T23:03:28.676Z;2025-05-02T06:41:12.798Z;339-units;main
+306;Update GTK and libadwaita for AppImage and Snap builds;merged;kicsyromy;2025-04-29T08:11:30.207Z;2025-04-29T09:14:38.296Z;update_gtk_libadwaita_appimage_snap;main
+305;Fix Services Page regressions;merged;kicsyromy;2025-04-28T04:09:21.688Z;2025-04-28T05:28:42.360Z;touch_up_services;main
+304;Fix process dialog sizing and command line wrapping;merged;kicsyromy;2025-04-26T06:54:11.685Z;2025-04-26T07:25:57.099Z;fix_dialogs;main
+303;Fix process exec;merged;jlo62;2025-04-25T16:48:50.207Z;2025-04-26T06:20:28.444Z;fix_process_exec;main
+302;Use byte factor for max speed;merged;jojo2357;2025-04-24T07:15:30.104Z;2025-04-24T08:07:46.435Z;366-fix-link-max-speed;main
+301;Show process cli;merged;jojo2357;2025-04-24T07:07:05.543Z;2025-04-25T05:16:17.096Z;277-process-cli;main
+300;update udisks2;closed;jojo2357;2025-04-23T03:14:27.423Z;;update-udisks;main
+299;dont select missing row;merged;jojo2357;2025-04-22T23:48:11.942Z;2025-04-23T02:49:54.329Z;fix-f-shortcuts;main
+298;add fullscreen rememberance;merged;jojo2357;2025-04-22T23:05:02.308Z;2025-04-23T02:41:36.697Z;365-gtk-remember;main
+297;Update NVTOP to the latest stable version;merged;kicsyromy;2025-04-22T07:14:48.768Z;2025-04-22T07:48:18.897Z;update_nvtop;main
+296;Add keyboard shortcuts;merged;kicsyromy;2025-04-20T03:59:23.703Z;2025-04-20T04:44:23.477Z;keyboard-shortcuts;main
+295;defer filter setup;merged;jojo2357;2025-04-12T18:11:30.632Z;2025-04-13T16:08:43.871Z;fix-services-search;main
+294;Refactor Apps Page;merged;kicsyromy;2025-04-12T12:34:26.557Z;2025-04-17T10:31:56.467Z;new_apps_page;main
+293;Translations update from Hosted Weblate;merged;weblate;2025-04-09T09:06:32.336Z;2025-04-21T12:24:26.449Z;weblate-mission-center-mission-center;main
+292;Move SMART and eject buttons to the header bar;merged;kicsyromy;2025-03-28T17:10:31.673Z;2025-03-30T14:45:39.836Z;move_smart_eject_buttons;main
+291;Use CLang when building AppImage and Snap packages;merged;kicsyromy;2025-03-22T16:59:05.845Z;2025-03-24T04:35:23.671Z;lto_appimage_snap;main
+290;Enable full cross-language LTO for MissionCenter and Magpie when building Flatpak;merged;kicsyromy;2025-03-21T15:38:28.192Z;2025-03-22T07:14:38.735Z;ltoed_magpie;main
+289;"Improved italian translation, better to use ""governor"" since it's the most common word for that";merged;svlmrc;2025-03-19T19:04:08.558Z;2025-03-21T15:43:08.978Z;patch-1;main
+288;magpie_client: Use safe wrappers for nng_c;merged;BrainBlasted;2025-03-19T02:29:58.584Z;2025-03-20T03:21:26.626Z;cdavis/reduce-unsafe-magpie-client;main
+287;apps_page: Use PhantomData instead of unit type;merged;BrainBlasted;2025-03-18T19:55:55.311Z;2025-03-19T15:02:02.683Z;cdavis/phantomdata-unit-types;main
+286;performance_page: Remove unsafe usage;merged;BrainBlasted;2025-03-18T19:32:12.179Z;2025-03-21T15:53:47.629Z;cdavis/reduce-unsafe-performance-page;main
+285;Use absolute submodule url instead of relative one;merged;kicsyromy;2025-03-18T17:03:28.587Z;2025-03-19T03:59:41.838Z;fix_ci_submodule;main
+284;app_page: Remove all instances of unsafe;merged;BrainBlasted;2025-03-18T05:13:38.850Z;2025-03-18T17:02:22.450Z;cdavis/reduce-unsafe;main
+283;Bump version to 1.0;merged;kicsyromy;2025-03-18T04:19:25.317Z;2025-03-18T04:30:04.623Z;update_version;main
+282;Fix smart temps;merged;jojo2357;2025-03-17T04:29:03.320Z;2025-03-18T05:35:22.537Z;fix-smart-temps;main
+281;try new pipeline stuff;merged;jojo2357;2025-03-17T04:03:28.035Z;2025-03-18T04:36:25.915Z;nice-pipeline;main
+280;Make sure to update Magpie submodule when building;merged;kicsyromy;2025-03-16T05:45:00.645Z;2025-03-16T05:55:59.843Z;fix_flatpak_ci;magpie2
+279;Migrate from Gatherer to Magpie;merged;kicsyromy;2025-03-14T14:07:10.424Z;2025-03-18T03:14:01.757Z;magpie2;main
+278;Translations update from Hosted Weblate;merged;weblate;2025-03-11T13:02:24.300Z;2025-03-27T04:06:02.441Z;weblate-mission-center-mission-center;main
+277;Memory crash;merged;kicsyromy;2025-03-08T11:42:34.874Z;2025-04-22T16:52:58.306Z;memory_crash;main
+276;Magpie disk improvements;merged;kicsyromy;2025-03-02T13:47:00.611Z;2025-03-12T04:31:51.143Z;magpie-disk-improvements;magpie
+275;Focal means Focal;merged;jojo2357;2025-03-02T07:55:02.026Z;2025-03-02T13:42:07.569Z;magpie-fixcicd;magpie
+274;Config dir magpie;closed;jlo62;2025-03-01T17:04:04.257Z;;config_dir_magpie;magpie
+273;consolidate pipeline;merged;jojo2357;2025-02-26T07:08:50.585Z;2025-02-26T17:37:09.769Z;pipeline-consolidation;magpie
+272;Implement Sliding graphs;merged;jojo2357;2025-02-26T06:11:52.268Z;2025-03-05T04:28:04.061Z;magpie-slider;magpie
+271;Magpie network;merged;jojo2357;2025-02-26T06:09:33.691Z;2025-04-29T06:49:47.246Z;magpie-network;main
+270;0cap drives;merged;jlo62;2025-02-24T16:43:11.777Z;2025-02-26T06:09:14.929Z;0cap;magpie
+269;Translations update from Hosted Weblate;merged;weblate;2025-02-18T12:35:27.223Z;2025-03-08T09:04:55.153Z;weblate-mission-center-mission-center;main
+268;Draft: Magpie;closed;kicsyromy;2025-02-14T13:49:14.795Z;;magpie;main
+267;Update to latest NVTOP;merged;kicsyromy;2025-02-11T17:48:28.763Z;2025-02-11T17:59:13.210Z;update_nvtop;magpie
+266;Magpie jit;merged;jojo2357;2025-02-11T05:40:50.884Z;2025-02-11T07:58:23.640Z;magpie-jit;magpie
+265;Port SMART data and ejection functionality;merged;kicsyromy;2025-02-10T11:01:43.079Z;2025-02-11T05:44:23.263Z;smart_data;magpie
+264;Magpie fans;merged;jojo2357;2025-02-09T19:45:13.753Z;2025-02-10T09:31:48.699Z;magpie-fans;magpie
+263;remove CPU core count from sidebar;merged;philippkosarev;2025-02-06T22:11:54.207Z;2025-02-23T15:16:25.800Z;main;main
+262;"Resolve ""Add option for advanced users to fix the fan info mess""";merged;jlo62;2025-02-05T08:38:40.620Z;2025-02-06T04:29:52.868Z;327-custom-fans-fix;main
+261;Add `cargo fmt` check to MR pipeline;merged;kicsyromy;2025-02-05T04:29:52.318Z;2025-02-05T04:54:48.508Z;cargo-fmt-check;main
+260;Run `cargo fmt` on codebase;merged;kicsyromy;2025-02-05T04:12:16.473Z;2025-02-05T04:21:05.931Z;cargo-fmt;main
+259;"Resolve ""Inconsistent metrics' placement in sidebar""";merged;jlo62;2025-02-04T18:39:06.600Z;2025-02-06T04:27:34.284Z;318-redesign-perf-sidebar-again;main
+258;"refactor: Fixed network_details typo to ""Total Received"", including translations";merged;Chibinium;2025-02-04T05:41:29.496Z;2025-02-05T03:49:05.934Z;refactor/335-typo-total-received;main
+257;Draft: fix cap == 0 drive issue;closed;jlo62;2025-02-03T09:21:23.915Z;;fix-zero-capacity-drive;main
+256;Fix base speed;merged;sukanka;2025-02-02T11:11:50.625Z;2025-02-03T08:43:52.098Z;fix/ryzen8845h;main
+255;Use khronos-egl crate instead of egl;merged;hack3ric;2025-01-25T11:22:31.118Z;2025-02-08T08:52:07.278Z;khronos-egl;main
+254;Update network summaries;merged;jojo2357;2025-01-25T03:33:44.575Z;2025-01-25T04:18:27.744Z;319-update-network-summaries;main
+253;Edit path in info. disk_info.rs not disk_static_info.rs;merged;kim.asplund;2025-01-16T13:28:05.231Z;2025-01-18T11:50:56.227Z;patch-1;main
+252;fan info shipped as u32;merged;jlo62;2025-01-15T09:24:31.613Z;2025-01-29T12:32:37.375Z;321-fix-zeroed-out;main
+251;Add shared memory column for apps;merged;jlo62;2025-01-09T10:30:38.334Z;2025-02-05T03:46:49.770Z;251-add-shared-mem;main
+250;check against unpossible values for fan temp;closed;jlo62;2025-01-08T12:21:30.199Z;;321-fix-fan-temp;main
+249;rearrange sidebar;closed;jlo62;2025-01-08T12:09:00.012Z;;318-redesign-perf-sidebar;main
+248;"Resolve ""Memory composition hover tooltips trigger in wrong posititons""";merged;jlo62;2025-01-06T12:14:01.990Z;2025-01-06T15:19:38.571Z;301-fix;main
+247;Update `list_services` to use `ListUnitFiles`;merged;jojo2357;2025-01-06T09:06:05.495Z;2025-01-25T04:14:56.654Z;212-unloaded-services;main
+246;just do the update logic when updating;merged;jojo2357;2025-01-05T23:24:28.896Z;2025-01-06T19:14:42.626Z;314-update-actions;249-udisks-again
+245;Translations update from Hosted Weblate;merged;weblate;2025-01-05T00:09:10.128Z;2025-02-13T04:27:28.294Z;weblate-mission-center-mission-center;main
+244;"Resolve ""Fan Page Temps Based At 0""";closed;jojo2357;2025-01-01T22:21:32.146Z;;285-temp-scaling;main
+243;build: Use appstream for appdata validation test;merged;City-busz;2024-12-30T12:56:57.867Z;2025-01-02T07:16:31.239Z;patch-1;main
+242;Fix several graph scrolling issues.;merged;lualeet;2024-12-26T20:33:53.047Z;2024-12-29T11:08:55.656Z;main;main
+241;chore: update udisks-rs to 0.3.1;merged;FineFindus;2024-12-25T21:56:39.587Z;2024-12-25T22:22:41.784Z;chore/udisks-stable;249-udisks-again
+240;Reduce DBus deserialization boilerplate;closed;kicsyromy;2024-12-22T12:41:24.769Z;;reduce-deser-boilerplate;main
+239;Translations update from Hosted Weblate;merged;weblate;2024-12-20T22:03:28.246Z;2025-01-04T06:34:45.702Z;weblate-mission-center-mission-center;main
+238;"Resolve ""Show channel max bitrate for non-wifi network interfaces""";merged;jojo2357;2024-12-18T19:18:49.989Z;2024-12-20T03:39:49.574Z;289-all-totals;main
+237;Rearrange totals;merged;jojo2357;2024-12-18T18:08:31.698Z;2025-01-25T04:02:44.959Z;313-rearrange;main
+236;minor gitlab template updates;merged;jlo62;2024-12-17T07:40:36.226Z;2024-12-18T03:45:28.341Z;update-templates;main
+235;311 fix unit conversion Hz;merged;jlo62;2024-12-16T17:46:15.895Z;2024-12-16T18:07:12.291Z;311-clock-speed;main
+234;Implement drive totals;merged;jojo2357;2024-12-11T22:29:29.713Z;2024-12-12T05:16:50.917Z;307-disk-totals;main
+233;Implement UDisks backend;merged;jojo2357;2024-12-08T19:53:41.943Z;2025-01-24T12:20:58.869Z;249-udisks-again;main
+232;Translations update from Hosted Weblate;merged;weblate;2024-12-04T21:31:58.436Z;2024-12-16T07:25:24.549Z;weblate-mission-center-mission-center;main
+231;Feature gpu fans;closed;jlo62;2024-11-21T09:36:02.626Z;;feature-gpu-fans;main
+230;Translations update from Hosted Weblate;merged;weblate;2024-11-19T15:00:47.729Z;2024-11-30T18:08:57.132Z;weblate-mission-center-mission-center;main
+229;"Draft: Resolve ""GPU shows activity for ""Video encode"" when the it is actually decoding (AMD)""";closed;kicsyromy;2024-11-19T05:04:19.261Z;;293-gpu-shows-activity-for-video-encode-when-the-it-is-actually-decoding-amd;main
+228;refactor: use format!() macro to enhance readability;merged;Integral-Tech;2024-11-02T05:31:19.308Z;2024-11-02T08:23:41.162Z;format-refactor;main
+227;Update ubuntu build instruction;merged;MingFei2001;2024-10-30T14:47:50.537Z;2024-10-31T14:23:04.866Z;main;main
+226;Translations update from Hosted Weblate;merged;weblate;2024-10-30T14:02:08.963Z;2024-11-18T05:25:24.442Z;weblate-mission-center-mission-center;main
+225;branch name says it;merged;jlo62;2024-10-29T17:54:44.140Z;2024-10-30T17:50:11.281Z;more-than-10-fans-fix;main
+224;Add ARM builds to MRs and Flatpak builds;merged;kicsyromy;2024-10-24T09:02:25.050Z;2024-10-25T07:09:40.067Z;arm_ci;main
+223;Add ARM support to CI;merged;kicsyromy;2024-10-23T16:12:01.049Z;2024-10-23T16:21:41.214Z;ci_tests;main
+222;Fix device selection in the sidebar jumping to the next available item by itself;merged;kicsyromy;2024-10-23T08:12:56.315Z;2024-10-23T08:19:30.609Z;268-device-selection-broken;main
+221;"Resolve ""Hide fans by default if they have no label""";merged;jojo2357;2024-10-22T06:10:18.018Z;2024-10-23T16:46:08.590Z;273-fan-labels;main
+220;Use a frame around the services column view;merged;nokse22;2024-10-09T19:59:38.022Z;2024-10-14T09:42:39.015Z;services-frame;main
+219;Use transparent background for columnview in apps page;merged;nokse22;2024-10-09T19:37:53.216Z;2024-10-11T16:48:40.913Z;transparent-apps;main
+218;Use standard sidebar symbolic;merged;nokse22;2024-10-09T19:18:42.010Z;2024-10-11T16:58:55.146Z;sidebar-icon;main
+217;Translations update from Hosted Weblate;merged;weblate;2024-10-07T20:15:54.394Z;2024-10-23T05:57:02.116Z;weblate-mission-center-mission-center;main
+216;"Resolve ""GPU info is cut off""";merged;kicsyromy;2024-10-06T07:09:43.440Z;2024-10-06T07:27:09.199Z;270-gpu-info-is-cut-off;main
+215;"Resolve ""Mission Center 0.6.0 does not open on Arch Linux""";merged;kicsyromy;2024-10-02T17:58:59.863Z;2024-10-02T18:24:22.139Z;272-mission-center-0-6-0-does-not-open-on-arch-linux;main
+214;Update Turkish translation;merged;yakushabb;2024-10-02T01:36:32.946Z;2024-10-02T05:22:22.140Z;fix-credit;main
+213;Translations update from Hosted Weblate;merged;weblate;2024-10-01T07:34:18.799Z;2024-10-04T11:36:00.979Z;weblate-mission-center-mission-center;main
+212;snap: update & improve the package;closed;soumyaDghosh;2024-09-30T06:58:47.959Z;;main;main
+211;"Resolve ""Feature Request: add option to the settings to manually select between Light Mode/Dark Mode/Auto""";merged;kicsyromy;2024-09-29T14:58:14.282Z;2024-09-30T08:25:24.137Z;262-feature-request-add-option-to-the-settings-to-manually-select-between-light-mode-dark-mode-auto;main
+210;"Resolve ""CPU Frequency on AArch64 device is incredibly wrong""";merged;kicsyromy;2024-09-29T06:03:57.474Z;2024-10-04T11:21:47.420Z;227-cpu-frequency-on-aarch64-device-is-incredibly-wrong;main
+209;Translations update from Hosted Weblate;merged;weblate;2024-09-28T18:16:09.988Z;2024-09-30T08:18:27.356Z;weblate-mission-center-mission-center;main
+208;Add Issue templates;merged;jlo62;2024-09-21T12:47:06.741Z;2024-09-22T05:45:29.175Z;main;main
+207;"Resolve ""Add brand colors""";merged;kicsyromy;2024-09-20T13:46:04.950Z;2024-09-20T13:53:32.320Z;263-add-brand-colors;main
+206;Replace multiple scaling properties with single `scaling` enum;merged;kicsyromy;2024-09-19T05:25:08.343Z;2024-09-20T12:17:32.243Z;graph_widget_enhancements;main
+205;"Resolve ""systemd detection issue on NixOS""";merged;kicsyromy;2024-09-16T14:17:21.139Z;2024-09-16T14:42:49.282Z;224-systemd-detection-issue-on-nixos;main
+204;"Draft: Resolve ""Intel CPU L3 Size Incorrectly Reported with Sub-NUMA Clustering (SNC) Enabled""";closed;kicsyromy;2024-09-16T12:41:10.656Z;;72-intel-cpu-l3-size-incorrectly-reported-with-sub-numa-clustering-snc-enabled;main
+203;"Resolve ""Wireless interface not recognized as wireless, but as ""other""""";merged;kicsyromy;2024-09-16T07:47:49.872Z;2024-09-21T05:47:53.222Z;228-wireless-interface-not-recognized-as-wireless-but-as-other;main
+202;"Resolve ""Panic when refreshing memory information""";merged;kicsyromy;2024-09-16T07:25:06.718Z;2024-09-16T07:34:42.807Z;257-panic-when-refreshing-memory-information;main
+201;Draft: Fix fan pages;closed;jojo2357;2024-09-15T13:38:39.602Z;;fix-kicks;main
+200;Translations update from Hosted Weblate;merged;weblate;2024-09-15T05:41:50.872Z;2024-09-20T13:40:07.474Z;weblate-mission-center-mission-center;main
+199;"Resolve ""Mission Center identifies any MMC device as eMMC, even if it's not.""";merged;jojo2357;2024-09-14T19:22:00.387Z;2024-09-20T06:59:20.423Z;229-emmc-breakout;main
+198;Translations update from Hosted Weblate;merged;weblate;2024-09-14T07:43:26.783Z;2024-09-15T05:41:26.200Z;weblate-mission-center-mission-center;main
+197;Draft: Add basic args;closed;jojo2357;2024-09-12T01:06:02.750Z;;188-cli;main
+196;Draft: Debounce selection change;closed;jojo2357;2024-09-11T19:32:21.629Z;;219-resizing;main
+195;Add css classes for pages and windows;merged;jojo2357;2024-09-11T18:53:23.150Z;2024-10-07T04:14:24.605Z;15-debold;main
+194;Translations update from Hosted Weblate;merged;weblate;2024-09-09T09:09:39.710Z;2024-09-14T07:43:06.910Z;weblate-mission-center-mission-center;main
+193;Change network scale;merged;jojo2357;2024-09-09T08:21:46.235Z;2024-09-12T07:20:14.395Z;129-clamp-network-usage;main
+192;Toggle Network Units;merged;jojo2357;2024-09-07T22:07:11.159Z;2024-09-09T08:09:44.704Z;159-toggle-network-units;main
+191;Draft: Collapsable apps/processes sections;closed;jojo2357;2024-09-07T21:20:14.945Z;;162-collapse-apps;main
+190;move gpu up;closed;jlo62;2024-09-06T15:01:24.798Z;;253-gpu-to-top;main
+189;add backup for fan label;merged;jlo62;2024-09-05T12:06:17.831Z;2024-09-05T12:37:03.940Z;feature-fans-fallback-label;feature-fans
+188;fix margins;merged;jlo62;2024-09-03T11:11:35.168Z;2024-09-03T11:19:02.809Z;memory-page-update-margins;main
+187;"Resolve ""cpufreq governor and power preference not updating while Mission Center is opened""";merged;jlo62;2024-09-03T05:16:51.122Z;2024-09-05T15:56:38.715Z;247-cpufreq-update;main
+186;Add network totals;merged;jojo2357;2024-09-03T03:20:12.187Z;2024-09-03T14:42:15.566Z;175-network-totals;main
+185;Translations update from Hosted Weblate;merged;weblate;2024-09-02T19:10:20.324Z;2024-09-08T06:44:43.054Z;weblate-mission-center-mission-center;main
+184;Small fixes and tweaks;merged;kicsyromy;2024-09-02T07:10:41.480Z;2024-09-02T07:18:01.699Z;memory-page-cleanup;main
+183;Hide gpu encode/decode graph;merged;jlo62;2024-09-01T18:23:56.159Z;2024-09-05T15:59:05.773Z;hide-gpu-graphs;main
+182;hide cpufreq info when unavailable e.g. cpufreq;merged;jlo62;2024-09-01T05:59:50.088Z;2024-09-01T06:14:38.835Z;250-hide-cpufreq;main
+181;Add new requirements;merged;jojo2357;2024-08-30T03:08:46.537Z;2024-08-30T10:09:30.093Z;change-readme;main
+180;Translations update from Hosted Weblate;merged;weblate;2024-08-29T07:09:28.059Z;2024-08-31T06:19:44.844Z;weblate-mission-center-mission-center;main
+179;1111 add gtt;merged;jlo62;2024-08-28T18:24:02.958Z;2024-08-31T08:31:40.117Z;1111-add-gtt;main
+178;Move some errors into debug (for real);merged;jojo2357;2024-08-28T17:24:21.778Z;2024-08-28T17:40:28.148Z;1337-suppress-networ-errors;main
+177;move some errors into debug;merged;jlo62;2024-08-28T07:39:09.427Z;2024-08-28T15:26:18.743Z;1337-suppress-errors;main
+176;Use App icon in process list;merged;jojo2357;2024-08-27T03:27:06.208Z;2024-08-30T04:29:36.336Z;238-process-app-icons;main
+175;Display Fans as a resource;merged;jojo2357;2024-08-27T03:20:26.917Z;2024-09-13T08:22:30.560Z;feature-fans;main
+174;Translations update from Hosted Weblate;merged;weblate;2024-08-25T09:09:33.488Z;2024-08-28T06:41:56.966Z;weblate-mission-center-mission-center;main
+173;"Resolve ""Hide/sort Items""";merged;kicsyromy;2024-08-24T08:56:38.449Z;2024-09-14T07:43:23.888Z;69-hide-sort-items;main
+172;Fix deprecated usage of the `clone!` macro;merged;kicsyromy;2024-08-24T07:41:29.178Z;2024-08-24T07:48:18.659Z;fix_warnings;main
+171;Update NVTop;merged;kicsyromy;2024-08-22T16:02:05.879Z;2024-08-22T16:08:38.175Z;update_nvtop;main
+170;Snap;merged;kicsyromy;2024-08-22T02:54:15.940Z;2024-08-22T03:29:13.379Z;snap;main
+169;"Resolve ""Some applications are no longer listed in the apps section""";merged;kicsyromy;2024-08-07T08:42:17.272Z;2024-08-21T09:57:33.295Z;214-some-applications-are-no-longer-listed-in-the-apps-section;main
+168;Translations update from Hosted Weblate;merged;weblate;2024-08-07T07:09:32.832Z;2024-08-21T05:54:57.064Z;weblate-mission-center-mission-center;main
+167;fix cpu spike on startup;merged;jlo62;2024-07-29T16:37:02.923Z;2024-08-03T06:53:23.323Z;207-fix-cpu-spike;main
+166;Update file cpu_info.rs;merged;jlo62;2024-07-26T09:42:21.638Z;2024-07-27T05:48:28.060Z;235-fix-zenpower;main
+165;Translations update from Hosted Weblate;merged;weblate;2024-07-24T04:17:09.376Z;2024-08-05T05:16:38.427Z;weblate-mission-center-mission-center;main
+164;"Use ""Swap"" instead of ""Auslagerungsspeicher"" for better visibility";merged;hannescam;2024-07-19T21:15:56.803Z;2024-07-24T04:16:45.856Z;hannescam-main-patch-59108;main
+163;Translations update from Hosted Weblate;merged;weblate;2024-07-13T12:09:50.132Z;2024-07-24T04:16:57.793Z;weblate-mission-center-mission-center;main
+162;Translations update from Hosted Weblate;merged;weblate;2024-07-03T17:09:37.489Z;2024-07-08T04:19:12.607Z;weblate-mission-center-mission-center;main
+161;Memory page;merged;jlo62;2024-06-29T10:39:51.612Z;2024-08-29T18:11:48.137Z;memory-page;main
+160;Translations update from Hosted Weblate;merged;weblate;2024-06-17T17:09:40.199Z;2024-07-02T06:44:31.913Z;weblate-mission-center-mission-center;main
+159;unify the time labels;merged;jlo62;2024-06-17T05:54:04.043Z;2024-06-18T10:02:59.204Z;186-labels;main
+158;v0.5.2;merged;kicsyromy;2024-06-16T08:11:39.445Z;2024-06-16T09:01:29.780Z;v0.5.2;main
+157;Translations update from Hosted Weblate;merged;weblate;2024-06-12T16:40:12.114Z;2024-06-16T07:57:07.571Z;weblate-mission-center-mission-center;main
+156;"Resolve ""OpenRC not detected""";merged;kicsyromy;2024-06-12T15:01:36.814Z;2024-06-13T04:19:53.031Z;217-openrc-not-detected;main
+155;"Resolve ""Mission center is displaying non-existent services""";merged;kicsyromy;2024-06-11T13:08:47.954Z;2024-06-12T05:26:38.680Z;215-mission-center-is-displaying-non-existent-services;main
+154;"Resolve ""Crash on Ubuntu 24.04 with Mission Center 0.5.1""";merged;kicsyromy;2024-06-10T08:18:22.960Z;2024-06-11T13:07:38.038Z;213-crash-on-ubuntu-24-04-with-mission-center-0-5-1;main
+153;Translations update from Hosted Weblate;merged;weblate;2024-06-09T22:10:12.672Z;2024-06-12T05:57:16.589Z;weblate-mission-center-mission-center;main
+152;Fix application crash when using an unsupported service manager;merged;kicsyromy;2024-06-08T17:53:46.708Z;2024-06-08T18:39:21.948Z;v0.5.1;main
+151;Release v0.5.0;merged;kicsyromy;2024-06-08T13:10:36.007Z;2024-06-08T15:11:21.232Z;v0.5.0;main
+150;"Resolve ""Ghz -> GHz in CPU frequency in sidebar""";merged;kicsyromy;2024-06-05T07:56:36.264Z;2024-06-08T08:42:25.523Z;201-ghz-ghz-in-cpu-frequency-in-sidebar;main
+149;Translations update from Hosted Weblate;merged;weblate;2024-06-03T03:36:58.139Z;2024-06-08T08:40:24.938Z;weblate-mission-center-mission-center;main
+148;"Resolve ""Snap package""";merged;kicsyromy;2024-06-02T04:10:08.742Z;2024-06-03T10:05:54.719Z;113-snap-package;main
+147;some gpu page revisions;merged;jlo62;2024-05-30T13:34:14.822Z;2024-06-10T13:43:08.627Z;186-ui-stuff;main
+146;rearrange buttons;merged;jlo62;2024-05-30T05:02:57.237Z;2024-05-30T07:07:21.229Z;12-1-add-button;12-feature-managing-services
+145;Make NetworkManager errors quiet;merged;jlo62;2024-05-29T18:35:05.658Z;2024-05-30T13:10:21.857Z;54-hush-nm;main
+144;Translations update from Hosted Weblate;merged;weblate;2024-05-22T00:02:04.524Z;2024-06-02T04:49:42.002Z;weblate-mission-center-mission-center;main
+143;Translations update from Hosted Weblate;merged;weblate;2024-05-16T11:02:14.174Z;2024-05-21T14:58:07.716Z;weblate-mission-center-mission-center;main
+142;Small stuff from #173;merged;jlo62;2024-05-12T18:02:39.414Z;2024-05-14T11:43:53.244Z;small_stuff;main
+141;Translations update from Hosted Weblate;merged;weblate;2024-05-07T18:08:18.966Z;2024-05-10T18:02:08.015Z;weblate-mission-center-mission-center;main
+140;Smoooooooth graphs;merged;jojo2357;2024-05-06T03:14:05.866Z;2024-05-14T03:37:55.258Z;main;main
+139;Add cpufreq governor/driver in the cpu static info;merged;jlo62;2024-05-04T06:22:07.402Z;2024-05-10T18:01:22.927Z;cpu_stuff;main
+138;Hide index number if it's the only one (disk/gpu);merged;jlo62;2024-05-03T19:38:51.096Z;2024-05-10T12:41:51.766Z;indexes;main
+137;Translations update from Hosted Weblate;merged;weblate;2024-05-02T11:07:31.019Z;2024-05-05T08:40:47.060Z;weblate-mission-center-mission-center;main
+136;fix and added some german strings;merged;Laserlicht;2024-04-22T18:44:28.477Z;2024-04-27T06:41:20.133Z;german;main
+135;Translations update from Hosted Weblate;merged;weblate;2024-04-22T09:07:23.083Z;2024-04-27T14:53:53.487Z;weblate-mission-center-mission-center;main
+134;Release v0.4.5;merged;kicsyromy;2024-04-20T15:26:19.899Z;2024-04-20T16:17:37.407Z;v0.4.5;main
+133;Hide the max gpu usage if it is 0.;merged;jlo62;2024-04-15T07:51:23.206Z;2024-04-19T03:52:15.066Z;igpu_max_power;main
+132;Change some details;merged;jlo62;2024-04-12T20:06:29.273Z;2024-04-15T05:56:58.072Z;main;main
+131;Translations update from Hosted Weblate;merged;weblate;2024-04-09T03:06:22.605Z;2024-04-19T04:14:27.688Z;weblate-mission-center-mission-center;main
+130;Appdata related changes;merged;yakushabb;2024-04-08T19:31:20.031Z;2024-04-09T03:06:01.237Z;fixtr;main
+129;Translations update from Hosted Weblate;merged;weblate;2024-04-04T00:03:10.574Z;2024-04-08T05:26:58.578Z;weblate-mission-center-mission-center;main
+128;Translations update from Hosted Weblate;merged;weblate;2024-03-26T13:01:59.922Z;2024-04-03T07:07:23.179Z;weblate-mission-center-mission-center;main
+127;Update to GNOME 46 Platform and dependencies;merged;kicsyromy;2024-03-23T07:46:52.847Z;2024-04-06T11:54:49.201Z;gnome-46;main
+126;Translations update from Hosted Weblate;merged;weblate;2024-03-17T13:02:28.345Z;2024-03-23T07:31:15.764Z;weblate-mission-center-mission-center;main
+125;"Resolve ""FEATURE: Managing Services""";merged;kicsyromy;2024-03-10T09:17:12.088Z;2024-06-04T09:09:20.477Z;12-feature-managing-services;main
+124;Don't use `/proc/cpuinfo` when calculating base CPU speed;merged;kicsyromy;2024-03-09T07:58:40.866Z;2024-03-09T08:26:22.859Z;93-dont-calculate-basespeed-from-proc-cpuinfo;main
+123;"Resolve ""Migrate disk info to Gatherer""";merged;kicsyromy;2024-03-08T17:41:09.935Z;2024-03-14T14:54:05.972Z;171-migrate-disk-info-to-gatherer;main
+122;"Resolve ""CPU% behaviour seems strange""";merged;kicsyromy;2024-03-08T05:51:11.472Z;2024-03-16T08:44:50.522Z;82-cpu-behaviour-seems-strange;main
+121;Add zram support;closed;luis.c.boch;2024-03-03T13:55:45.265Z;;main;main
+120;Customize Update Freq + Dynamic Pages;merged;jojo2357;2024-02-26T16:07:40.888Z;2024-03-03T11:44:43.868Z;better-timing;main
+119;"Resolve ""Replace switch_row.rs with AdwSwitchRow""";merged;QwertyChouskie;2024-02-23T21:42:58.194Z;2024-02-24T11:14:07.494Z;176-replace-switch_row-rs-with-adwswitchrow;main
+118;Translations update from Hosted Weblate;merged;weblate;2024-02-23T18:34:54.184Z;2024-03-08T13:10:32.097Z;weblate-mission-center-mission-center;main
+117;"Resolve ""Migrate disk info to Gatherer""";merged;kicsyromy;2024-02-18T07:43:26.954Z;2024-02-25T11:19:42.467Z;171-migrate-disk-info-to-gatherer;main
+116;"Resolve ""Some applications not displaying any usage stats""";merged;kicsyromy;2024-02-17T09:53:22.098Z;2024-02-17T11:57:01.573Z;153-some-applications-not-displaying-any-usage-stats;main
+115;"Resolve ""sorting by load, shouldn't processes with high load be at the top?""";merged;kicsyromy;2024-02-16T06:00:30.845Z;2024-02-17T07:22:51.234Z;125-sorting-by-load-shouldn-t-processes-with-high-load-be-at-the-top;main
+114;"Resolve ""Layout Problem in ""system_info"" box in ""cpu_details""""";merged;kicsyromy;2024-02-11T13:16:55.028Z;2024-02-14T05:54:30.111Z;137-layout-problem-in-system_info-box-in-cpu_details;main
+113;"Resolve ""CPU Cache Sizes Do Not Take Multiple CPUs Into Account""";merged;kicsyromy;2024-02-11T09:01:50.039Z;2024-02-12T05:01:44.692Z;149-cpu-cache-cizes-do-not-take-multiple-cpus-into-account;main
+112;Update AppImage yaml;merged;kicsyromy;2024-02-10T15:53:33.884Z;2024-02-10T16:34:07.245Z;release-0.4.4-2;main
+111;Release 0.4.4;merged;kicsyromy;2024-02-10T15:19:40.116Z;2024-02-10T15:51:31.075Z;release-0.4.4;main
+110;Translations update from Hosted Weblate;merged;weblate;2024-01-21T12:02:11.871Z;2024-02-09T10:50:36.100Z;weblate-mission-center-mission-center;main
+109;Draft: Stacked area;closed;jojo2357;2024-01-18T04:26:08.179Z;;stacked-area;main
+108;Disk usage screen: Make saturation and transfer rate graphs the same height;merged;QwertyChouskie;2024-01-18T02:20:58.328Z;2024-02-05T07:48:14.868Z;QwertyChouskie-main-patch-87635;main
+107;generate_hwdb.py: Call python3;merged;QwertyChouskie;2024-01-17T23:58:23.345Z;2024-01-18T15:04:44.656Z;QwertyChouskie-main-patch-98326;main
+106;"Resolve ""[Mint/Cinnamon] Some apps are not listed under 'applications'""";merged;QwertyChouskie;2024-01-13T02:18:26.305Z;2024-01-13T12:00:04.190Z;102-mint-cinnamon-some-apps-are-not-listed-under-applications;main
+105;"Draft: Resolve ""GPU stats keep Nvidia/AMD dGPU powered up and draining power""";closed;kicsyromy;2024-01-08T06:51:16.732Z;;30-gpu-stats-keep-nvidia-amd-dgpu-powered-up-and-draining-power;main
+104;"Resolve ""No need to shell out for memory information""";merged;QwertyChouskie;2024-01-06T12:20:49.510Z;2024-01-12T18:21:30.908Z;146-no-need-to-shell-out-for-memory-information;main
+103;Gatherer: Read Vulkan and OpenGL information in a forked process;merged;kicsyromy;2024-01-04T15:07:00.791Z;2024-01-05T10:46:15.674Z;fork-when-querying-gpu-vulkan-and-gl-info;main
+102;"Resolve ""Flatpak missioncontrol-gatherer-musl fails to run on systems without libgcc_s.so.1""";merged;kicsyromy;2024-01-04T08:51:34.986Z;2024-01-04T14:11:35.601Z;117-flatpak-missioncontrol-gatherer-musl-fails-to-run-on-systems-without-libgcc_s-so-1;main
+101;appdata: Update appdata;merged;ghost1;2024-01-03T21:21:23.939Z;2024-01-04T04:58:16.900Z;fix-appdata;main
+100;Translations update from Hosted Weblate;merged;weblate;2023-12-29T08:09:44.524Z;2024-01-21T07:48:22.089Z;weblate-mission-center-mission-center;main
+99;Translations update from Hosted Weblate;merged;weblate;2023-12-22T20:08:52.248Z;2023-12-27T10:33:30.451Z;weblate-mission-center-mission-center;main
+98;Enable optic drive support;merged;jojo2357;2023-12-20T21:23:27.721Z;2023-12-21T09:28:49.443Z;main;main
+97;Translations update from Hosted Weblate;merged;weblate;2023-12-16T13:12:03.198Z;2023-12-19T04:58:40.849Z;weblate-mission-center-mission-center;main
+96;Release v0.4.3;merged;kicsyromy;2023-12-15T05:03:44.954Z;2023-12-15T05:51:31.215Z;v0.4.3;main
+95;V0.4.2;merged;kicsyromy;2023-12-14T05:03:35.332Z;2023-12-14T07:11:33.605Z;v0.4.2;main
+94;"Resolve ""DBus call 'GetCPUDynamicInfo' failed after 3 retries""";merged;kicsyromy;2023-12-13T07:21:44.495Z;2023-12-13T14:56:41.205Z;138-dbus-call-getcpudynamicinfo-failed-after-3-retries;main
+93;"Resolve ""No GPU data available since upgrade to v.0.4.0..!!""";merged;kicsyromy;2023-12-09T06:16:14.031Z;2023-12-09T10:15:40.351Z;134-no-gpu-data-available-since-upgrade-to-v-0-4-0;main
+92;Release 0.4.0;merged;kicsyromy;2023-12-07T12:34:11.354Z;2023-12-08T10:01:16.312Z;prepare-0.4.0-release;main
+91;"Resolve ""[Feature request] Add GPU and GPU memory usage per app""";merged;kicsyromy;2023-12-02T07:57:58.960Z;2023-12-07T09:23:23.766Z;84-feature-request-add-gpu-and-gpu-memory-usage-per-app;main
+90;"Resolve ""When opening the CPU tab, ""Virtualization"" is set to ""Unknown"" on the host system, even though KVM is available on the system.""";merged;kicsyromy;2023-11-29T15:10:25.331Z;2023-12-01T18:02:44.783Z;88-when-opening-the-cpu-tab-virtualization-is-set-to-unknown-on-the-host-system-even-though-kvm-is;main
+89;"Resolve ""L1/L2/L3 cache shows as ""N/A"" if NUMA support is not present.""";merged;kicsyromy;2023-11-29T09:02:51.414Z;2023-11-29T14:54:36.063Z;94-l1-l2-l3-cache-shows-as-n-a-if-numa-support-is-not-present;main
+88;Translations update from Hosted Weblate;merged;weblate;2023-11-28T11:48:34.172Z;2023-12-14T05:02:14.515Z;weblate-mission-center-mission-center;main
+87;Translations update from Hosted Weblate;merged;weblate;2023-11-24T23:34:42.144Z;2023-11-26T13:04:03.471Z;weblate-mission-center-mission-center;main
+86;Translations update from Hosted Weblate;merged;weblate;2023-11-22T13:16:32.552Z;2023-11-23T13:29:48.557Z;weblate-mission-center-mission-center;main
+85;"Resolve ""Apps view: Apps category should always be before Processes category, regardless of sort""";merged;kicsyromy;2023-11-21T12:13:12.925Z;2023-11-28T11:46:43.683Z;60-apps-view-apps-category-should-always-be-before-processes-category-regardless-of-sort;main
+84;Fix #115, by setting LD_PRELOAD to be empty;merged;Boris00035;2023-11-12T10:45:33.937Z;2023-11-13T09:53:15.283Z;main;main
+83;Translations update from Hosted Weblate;merged;weblate;2023-11-06T09:35:37.861Z;2023-11-16T17:59:30.579Z;weblate-mission-center-mission-center;main
+82;"README.md: Update ""Limitations"" section";merged;QwertyChouskie;2023-11-05T08:04:49.835Z;2023-11-05T09:35:14.347Z;QwertyChouskie-main-patch-67013;main
+81;Update .gitlab-ci.yml file;merged;kicsyromy;2023-10-29T06:02:38.401Z;2023-10-29T11:06:26.430Z;update-ci;main
+80;mission-center: add AppImage build support;merged;Yisus7u7;2023-10-27T22:59:28.456Z;2023-10-29T05:58:21.476Z;main;main
+79;Translations update from Hosted Weblate;merged;weblate;2023-10-27T09:32:44.773Z;2023-10-31T06:43:12.549Z;weblate-mission-center-mission-center;main
+78;Update nl.po;merged;ndonkersloot;2023-10-20T12:25:25.029Z;2023-10-21T10:55:17.107Z;ndonkersloot-main-patch-94358;main
+77;Translations update from Hosted Weblate;merged;weblate;2023-10-18T17:11:41.698Z;2023-10-20T06:50:33.048Z;weblate-mission-center-mission-center;main
+76;Use `gl_loader` to load GL rather than directly loading `libGL.so`;merged;QwertyChouskie;2023-10-18T02:40:29.396Z;2023-10-18T08:26:05.143Z;gl_loader;main
+75;"Resolve ""Updated to 0.3.3, stuck at 'Loading...'""";merged;kicsyromy;2023-10-16T10:46:02.826Z;2023-11-10T14:07:43.296Z;101-updated-to-0-3-3-stuck-at-loading;main
+74;"Resolve ""Update to GTK 4.12 libadwaita 1.4""";merged;kicsyromy;2023-10-14T09:44:32.178Z;2023-11-21T09:20:40.613Z;100-update-to-gtk-4-12-libadwaita-1-4;main
+73;Translations update from Hosted Weblate;merged;weblate;2023-10-08T17:01:56.851Z;2023-10-13T05:46:29.904Z;weblate-mission-center-mission-center;main
+72;"Draft: Resolve ""Crash on startup with older AMD CPUs""";closed;kicsyromy;2023-10-07T08:12:46.915Z;;71-crash-on-startup-with-older-amd-cpus;main
+71;data: Mark release descriptions as untranslatable;merged;ghost1;2023-10-03T23:43:47.358Z;2023-10-04T05:48:27.083Z;desc-reduce;main
+70;"Resolve ""Memory composition: lacking color?""";merged;kicsyromy;2023-10-03T14:04:10.679Z;2023-10-04T08:04:51.720Z;7-memory-composition-lacking-color;main
+69;Escape spaces when passing IPC file handle paths to Gatherer;merged;kicsyromy;2023-10-03T11:17:32.025Z;2023-10-03T12:07:39.703Z;95-crash-on-startup-when-running-with-a-flatpak-installation-from-a-different-filesystem-with-spaces-in-the-folder-path;main
+68;"Resolve ""/proc/cpuinfo fallback for AMD CPUs is unreliable.""";merged;kicsyromy;2023-10-02T12:05:56.782Z;2023-10-02T17:53:33.709Z;93-proc-cpuinfo-fallback-for-amd-cpus-is-unreliable;main
+67;"Draft: Resolve ""Memory leak""";closed;kicsyromy;2023-10-01T06:36:51.767Z;;61-memory-leak;main
+66;Translations update from Hosted Weblate;merged;weblate;2023-09-30T11:01:46.360Z;2023-10-07T08:13:13.163Z;weblate-mission-center-mission-center;main
+65;Translations update from Hosted Weblate;merged;weblate;2023-09-23T12:28:12.537Z;2023-09-28T15:47:59.158Z;weblate-mission-center-mission-center;main
+64;Fix black app icon background in KDE application launcher;merged;detiam;2023-09-20T03:53:51.205Z;2023-09-20T05:06:36.955Z;main;main
+63;Translations update from Hosted Weblate;merged;weblate;2023-09-18T10:18:28.458Z;2023-09-21T15:06:32.869Z;weblate-mission-center-mission-center;main
+62;Translations update from Hosted Weblate;merged;weblate;2023-09-16T06:51:39.201Z;2023-09-18T06:06:26.403Z;weblate-mission-center-mission-center;main
+61;"Resolve ""Add GPU usage column to the Apps page""";merged;kicsyromy;2023-09-08T12:29:16.760Z;2023-09-24T09:07:35.818Z;4-add-gpu-usage-column-to-the-apps-page;main
+60;Translations update from Hosted Weblate;merged;weblate;2023-09-08T12:05:03.197Z;2023-09-14T10:02:19.852Z;weblate-mission-center-mission-center;main
+59;"Resolve ""spamming journalctl""";merged;kicsyromy;2023-09-07T08:12:31.779Z;2023-09-07T11:58:56.303Z;75-spamming-journalctl;main
+58;"Resolve ""GUI interface: character definition error""";merged;kicsyromy;2023-09-07T06:02:26.531Z;2023-09-07T08:11:19.310Z;73-gui-interface-character-definition-error;main
+57;Translations update from Hosted Weblate;merged;weblate;2023-09-02T05:53:38.027Z;2023-09-08T09:27:33.970Z;weblate-mission-center-mission-center;main
+56;Smarter rounding and display of precision;merged;QwertyChouskie;2023-08-30T02:52:52.108Z;2023-08-31T05:24:51.857Z;rounding-and-precision;main
+55;Translations update from Hosted Weblate;merged;weblate;2023-08-29T00:53:44.836Z;2023-09-01T06:28:50.609Z;weblate-mission-center-mission-center;main
+54;"Resolve ""Add option to show kernel times in cpu performance graph""";merged;kicsyromy;2023-08-27T12:20:42.785Z;2023-09-06T15:55:13.278Z;18-add-option-to-show-kernel-times-in-cpu-performance-graph;main
+53;"Resolve ""Add CPU temperature""";merged;kicsyromy;2023-08-26T09:45:10.138Z;2023-08-27T05:54:24.493Z;31-add-cpu-temperature;main
+52;Add Dutch translation;merged;Gert-dev;2023-08-25T18:20:41.705Z;2023-08-26T07:40:46.326Z;add-dutch-translation;main
+51;"Resolve ""Beautify product names' trademarks and registered marks abbreviations""";merged;kicsyromy;2023-08-25T14:43:20.973Z;2023-08-26T09:45:49.755Z;63-beautify-product-names-trademarks-and-registered-marks-abbreviations;main
+50;"Resolve ""Apps showing up multiple times if they have multiple desktop entries""";merged;kicsyromy;2023-08-25T05:20:04.393Z;2023-08-25T05:47:17.266Z;29-apps-showing-up-multiple-times-if-they-have-multiple-desktop-entries;main
+49;Translations update from Hosted Weblate;merged;weblate;2023-08-24T20:22:21.266Z;2023-08-27T12:20:09.675Z;weblate-mission-center-mission-center;main
+48;Change nvtop version to 3.0.2 in packagefiles;merged;dguglielmi;2023-08-23T16:33:40.434Z;2023-08-24T17:02:16.005Z;bump-nvtop;main
+47;metainfo: Update metainfo installation path and filename;merged;dguglielmi;2023-08-23T14:33:50.926Z;2023-08-23T15:02:18.727Z;metadata-path-update;main
+46;"Resolve ""No browsers in Applications regression in 0.3""";merged;kicsyromy;2023-08-23T08:08:01.366Z;2023-08-23T08:35:56.119Z;64-no-browsers-in-applications-regression-in-0-3;main
+45;Translations update from Hosted Weblate;merged;weblate;2023-08-23T04:41:34.765Z;2023-08-23T15:35:51.639Z;weblate-mission-center-mission-center;main
+44;"Resolve ""Mission Center is broken after Upgrade to 0.3.0""";merged;kicsyromy;2023-08-22T16:05:16.655Z;2023-08-22T17:43:59.355Z;62-mission-center-is-broken-after-upgrade-to-0-3-0;main
+43;Add an error message when there aren't enough arguments;merged;9p4;2023-08-22T15:34:20.525Z;2023-08-22T16:28:16.597Z;gatherer-error-message-args;main
+42;"Resolve ""Memory Usage Percentage Does Not Account for Terabytes""";merged;kicsyromy;2023-08-22T05:09:50.177Z;2023-08-22T05:51:19.218Z;59-memory-usage-percentage-does-not-account-for-terabytes;main
+41;Translations update from Hosted Weblate;merged;weblate;2023-08-18T17:06:29.823Z;2023-08-21T15:10:42.092Z;weblate-mission-center-mission-center;main
+40;"Resolve ""Remember sorting""";merged;kicsyromy;2023-08-18T16:41:33.327Z;2023-08-18T17:05:54.497Z;19-remember-sorting;main
+39;Translations update from Hosted Weblate;merged;weblate;2023-08-17T14:47:56.184Z;2023-08-18T05:45:12.854Z;weblate-mission-center-mission-center;main
+38;"Resolve ""Tree view is quite confusing""";merged;kicsyromy;2023-08-17T14:25:49.604Z;2023-08-17T15:23:25.281Z;22-tree-view-is-quite-confusing;main
+37;"Resolve ""Apps page use tree view and cgroups v2""";merged;kicsyromy;2023-08-13T07:16:21.708Z;2023-08-17T11:52:30.761Z;8-apps-page-use-tree-view-and-cgroups-v2;main
+36;Translations update from Hosted Weblate;merged;weblate;2023-08-11T01:56:35.949Z;2023-08-16T12:51:59.582Z;weblate-mission-center-mission-center;main
+35;Translations update from Hosted Weblate;merged;weblate;2023-08-08T15:50:55.421Z;2023-08-10T08:46:51.006Z;weblate-mission-center-mission-center;main
+34;"Resolve ""Add context menu and actions to apps and processes in the Apps page""";merged;kicsyromy;2023-08-08T09:08:32.288Z;2023-08-12T13:10:39.138Z;1-add-context-menu-and-actions-to-apps-and-processes-in-the-apps-page;main
+33;Make proxy a persistent executable while the main application is running;merged;kicsyromy;2023-08-07T17:03:32.347Z;2023-08-07T17:28:20.452Z;iss44-Make_proxy_a_persistent_executable_while_the_main_application_is_running;main
+32;New App Icon;merged;QwertyChouskie;2023-08-07T07:27:54.625Z;2023-08-07T07:58:39.477Z;QwertyChouskie-main-patch-30878;main
+31;Translations update from Hosted Weblate;merged;weblate;2023-08-04T10:50:31.640Z;2023-08-07T14:07:37.905Z;weblate-mission-center-mission-center;main
+30;Fixed Czech translation and added appstream metadata translations;merged;ghost1;2023-08-02T13:33:14.256Z;2023-08-04T08:37:13.296Z;main;main
+29;Translations update from Hosted Weblate;merged;weblate;2023-07-31T22:06:32.632Z;2023-08-04T09:05:23.470Z;weblate-mission-center-mission-center;main
+28;Infrastructure: Compile proxy as a dynamic executable;merged;kicsyromy;2023-07-27T09:02:31.844Z;2023-07-27T11:06:45.656Z;iss42-Infrastructure_Compile_proxy_as_a_dynamic_executable;main
+27;Translations update from Hosted Weblate;merged;weblate;2023-07-26T16:08:23.380Z;2023-07-28T12:19:18.561Z;weblate-mission-center-mission-center;main
+26;Translations update from Hosted Weblate;merged;weblate;2023-07-25T10:48:28.611Z;2023-07-26T15:27:00.849Z;weblate-mission-center-mission-center;main
+25;README.md headings and structure update;merged;artnay;2023-07-24T20:35:10.278Z;2023-07-25T07:54:02.124Z;readme_headings_and_structure;main
+24;Update README.md;closed;artnay;2023-07-24T18:50:24.854Z;;rework_readme;main
+23;Translations update from Hosted Weblate;merged;weblate;2023-07-24T18:18:06.949Z;2023-07-25T07:13:39.048Z;weblate-mission-center-mission-center;main
+22;Add Finnish l10n;merged;artnay;2023-07-24T16:28:00.232Z;2023-07-24T17:02:35.990Z;Add_Finnish_l10n;main
+21;Update Traditional Chinese locale;merged;PeterDaveHello;2023-07-23T18:43:29.176Z;2023-07-24T04:39:07.007Z;UpdateChineseLocale;main
+20;Implement special handling for web browsers until we start using cgroups;merged;kicsyromy;2023-07-23T07:12:54.557Z;2023-07-23T14:12:01.109Z;iss25-No_browsers_in_Apps_list;main
+19;Refactor how CPU cache values are calculated;merged;kicsyromy;2023-07-22T07:07:22.025Z;2023-07-22T15:52:54.481Z;iss33-L1_and_L2_Cache_Shown_as_Per-Core_Values_L3_Cache_Value_Does_Not_Take_Multiple_CPUs_Into_Account;main
+18;Highlight app or process with high resource utilization;merged;kicsyromy;2023-07-18T11:56:31.230Z;2023-07-19T10:46:54.444Z;iss9_Highlight_high_resource_utilization_in_apps_page;main
+17;German translation;merged;TecCheck;2023-07-17T14:33:11.590Z;2023-07-18T04:57:42.364Z;main;main
+16;Use `Configured Memory Speed` instead of `Speed` field from `dmidecode` output;merged;kicsyromy;2023-07-17T08:25:55.935Z;2023-07-17T08:27:07.927Z;iss24_Memory_speed_displayed_is_the_modules_maximum_supported_speed_not_the_current_speed;main
+15;Very small refactor;closed;ghost1;2023-07-16T19:39:17.320Z;;main;main
+14;Add Spanish translation;merged;oscfdezdz;2023-07-16T16:12:35.516Z;2023-07-17T04:47:58.544Z;es;main
+13;misc: Fixes for v0.2.4;merged;kicsyromy;2023-07-16T07:24:06.809Z;2023-07-16T08:45:35.956Z;misc_fixes;main
+12;Add Traditional Chinese locale;merged;PeterDaveHello;2023-07-14T17:04:59.117Z;2023-07-15T06:29:57.461Z;AddChineseLocale;main
+11;desktop file: add category for application menu;merged;renner0e;2023-07-14T15:54:19.011Z;2023-07-15T06:29:12.897Z;Renner0E-main-patch-42988;main
+10;Update Portuguese translation;merged;rafaelff;2023-07-14T00:33:09.129Z;2023-07-14T05:02:08.890Z;improve-pt;main
+9;Only show a link-local IPv6 address if no other IPv6 exists;merged;claraphyll;2023-07-14T00:05:50.942Z;2023-07-14T05:12:45.557Z;ipv6-prefer-global;main
+8;proxy: Write serialized data in 128 byte chunks;merged;kicsyromy;2023-07-13T10:13:17.583Z;2023-07-13T10:34:54.329Z;iss13_Cant_see_apps_and_processes;main
+7;Added Portuguese translation;merged;rilsonjoas;2023-07-13T04:02:40.498Z;2023-07-13T04:46:47.805Z;main;main
+6;Add keywords to desktop file to improve search function of desktop environments;merged;13hannes11;2023-07-12T19:18:57.239Z;2023-07-13T04:45:48.919Z;13hannes11-main-patch-86129;main
+5;Added Czech translation + fixed localisation;merged;ghost1;2023-07-12T16:18:39.601Z;2023-07-12T16:23:11.388Z;flatpak-no-musl;main
+4;Added Czech translations;closed;ghost1;2023-07-12T15:34:54.083Z;;main;main
+3;Add Apps and Processes;merged;kicsyromy;2023-07-05T05:38:29.878Z;2023-07-05T05:38:59.722Z;processes;main
+2;Refactor data sourcing;merged;kicsyromy;2023-06-05T13:01:21.725Z;2023-06-05T13:02:39.747Z;sys_info_refactor;main
+1;Migrate to Pathfinder;merged;kicsyromy;2023-05-25T05:59:07.247Z;2023-05-25T05:59:59.458Z;tiny-skia;main
