@@ -1,14 +1,11 @@
 import sqlite3
 import sys
 from pathlib import Path
-sys.path.insert (0, str (Path(__file__).resolve().parent.parent))
-
-
-
-
-
-from  file_parser import MergeRequestFileReader
-
+project_root = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(project_root))
+from config.settings import skip_symbol
+from core.file_parser import MergeRequestFileReader
+from core.file_parser import MergeRequestFileReader
 ##db_path = "data/hyperkitty.sqlite3"
 ##output_changed_file_path = "core/Analitic/merge_request_changed_file/chenged_file"
 
@@ -28,7 +25,18 @@ def main():
         mr_id = row[0]
         print(mr_id)
         with MergeRequestFileReader(mr_id, db_path, output_path) as reader:
-            reader.get_next_file()
+            while (saved_path := reader.get_next_file()) is not None:
+                content = open (saved_path)
+                formated_code = []
+                for line in content.readlines():
+                    if (line =="\n"):
+                        continue
+                    if line.lstrip().startswith(tuple(skip_symbol)):
+                        continue
+                    formated_code.append(line)
+                    
+
+                break
     finally:
         connection.close()
 
