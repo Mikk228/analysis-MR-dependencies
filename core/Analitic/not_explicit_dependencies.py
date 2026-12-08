@@ -1,15 +1,36 @@
 import sqlite3
-import config.settings
+import sys
+from pathlib import Path
+sys.path.insert (0, str (Path(__file__).resolve().parent.parent))
 
 
-connection = sqlite3.connect(config.settings.db_path)
 
 
 
-try:
-    rows = connection.execute("SELECT id FROM merge_requests")
-    for row in rows:
-        print(row[0])
-        
-finally:
-    connection.close()
+from  file_parser import MergeRequestFileReader
+
+##db_path = "data/hyperkitty.sqlite3"
+##output_changed_file_path = "core/Analitic/merge_request_changed_file/chenged_file"
+
+db_path = Path(__file__).resolve().parent.parent.parent / "data" / "hyperkitty.sqlite3"
+output_path = Path(__file__).resolve().parent / "data" / "output_chenged_file.txt"
+connection = sqlite3.connect(db_path)
+
+def main():
+    try:
+        cursor = connection.execute(
+            "SELECT id FROM merge_requests ORDER BY id LIMIT 1"
+        )
+        row = cursor.fetchone()
+        if row is None:
+            print("В таблице нет merge requests")
+            return
+        mr_id = row[0]
+        print(mr_id)
+        with MergeRequestFileReader(mr_id, db_path, output_path) as reader:
+            reader.get_next_file()
+    finally:
+        connection.close()
+
+if __name__ == "__main__":
+    main()

@@ -76,7 +76,7 @@ class MergeRequestFileReader:
         response.raise_for_status()
 
         mr = response.json()
-        self.ref = mr["source_branch"]
+        self.ref = (mr.get("diff_refs") or {}).get("head_sha") or mr["sha"]
 
         cur.execute(
             """
