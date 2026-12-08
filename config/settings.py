@@ -1,5 +1,3 @@
-db_path = "data/hyperkitty.sqlite3"
-
 word_marker = [
     "import",                 # Python, Java, JS/TS, Go, Kotlin, Swift, и др.
     "from",                   # Python: from package import name
@@ -41,3 +39,9 @@ word_marker = [
     "part",                   # Dart: подключение части библиотеки
 ]
 
+
+
+skip_symbol =[
+    "#",                        #Python
+    "/"                         # C
+] 
