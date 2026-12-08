@@ -14,6 +14,8 @@ class MergeRequestFileReader:
         mr_id: int,
         db_path: Path | str | None = None,
         output_path: Path | str = "output.txt",
+        *,
+        verbose: bool = True,
     ):
         self.mr_id = mr_id
         self.db_path = (
@@ -24,6 +26,7 @@ class MergeRequestFileReader:
             / "hyperkitty.sqlite3"
         )
         self.output_path = Path(output_path)
+        self.verbose = verbose
 
         self.token = os.getenv("GITLAB_TOKEN")
         self.headers = (
@@ -117,7 +120,8 @@ class MergeRequestFileReader:
             )
 
             if response.status_code == 404:
-                print(f"SKIP (404): {file_path}")
+                if self.verbose:
+                    print(f"SKIP (404): {file_path}")
                 continue
 
             response.raise_for_status()
@@ -132,7 +136,8 @@ class MergeRequestFileReader:
                 encoding="utf-8",
             )
 
-            print(f"Saved: {file_path} -> {self.output_path}")
+            if self.verbose:
+                print(f"Saved: {file_path} -> {self.output_path}")
 
             return self.output_path
 
