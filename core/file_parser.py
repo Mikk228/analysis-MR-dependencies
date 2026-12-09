@@ -1,19 +1,24 @@
 import os
 import sqlite3
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 
 class MergeRequestFileReader:
     API = "https://gitlab.com/api/v4"
+    TIMEOUT = (10, 120)  # (connect, read) в секундах
 
     def __init__(
         self,
         mr_id: int,
         db_path: Path | str | None = None,
         output_path: Path | str = "output.txt",
+        max_workers: int = 4,
     ):
         self.mr_id = mr_id
         self.db_path = (
@@ -24,16 +29,10 @@ class MergeRequestFileReader:
             / "hyperkitty.sqlite3"
         )
         self.output_path = Path(output_path)
+        self.max_workers = max_workers
 
         self.token = os.getenv("GITLAB_TOKEN")
-        self.headers = (
-            {"PRIVATE-TOKEN": self.token}
-            if self.token
-            else {}
-        )
-
-        self.session = requests.Session()
-        self.session.headers.update(self.headers)
+        self.session = self._build_session()
 
         self.conn = sqlite3.connect(self.db_path)
 
@@ -43,13 +42,37 @@ class MergeRequestFileReader:
         self.ref = None
 
         self.file_paths: list[str] = []
-        # Загруженное содержимое: список (путь в репозитории, текст)
         self.contents: list[tuple[str, str]] = []
+        self.failed: list[str] = []
         self.current_index = 0
         self.current_file: str | None = None
 
         self._initialize()
         self._fetch_all_files()
+
+    def _build_session(self) -> requests.Session:
+        session = requests.Session()
+        if self.token:
+            session.headers.update({"PRIVATE-TOKEN": self.token})
+
+        retry = Retry(
+            total=5,
+            connect=5,
+            read=5,
+            backoff_factor=1.5,  # паузы: 0, 3, 6, 12, ...
+            status_forcelist=(429, 500, 502, 503, 504),
+            allowed_methods=("GET",),
+            respect_retry_after_header=True,
+            raise_on_status=False,
+        )
+        adapter = HTTPAdapter(
+            max_retries=retry,
+            pool_connections=self.max_workers,
+            pool_maxsize=self.max_workers,
+        )
+        session.mount("https://", adapter)
+        session.mount("http://", adapter)
+        return session
 
     def _initialize(self):
         cur = self.conn.cursor()
@@ -75,7 +98,7 @@ class MergeRequestFileReader:
 
         response = self.session.get(
             f"{self.API}/projects/{self.project_id}/merge_requests/{self.iid}",
-            timeout=30,
+            timeout=self.TIMEOUT,
         )
         response.raise_for_status()
 
@@ -97,34 +120,36 @@ class MergeRequestFileReader:
             if not is_deleted
         ]
 
-    def _fetch_all_files(self):
-        """Один раз скачивает содержимое всех файлов MR."""
-        for file_path in self.file_paths:
-            encoded_path = quote(file_path, safe="")
-            url = (
-                f"{self.API}/projects/{self.project_id}"
-                f"/repository/files/{encoded_path}/raw"
-            )
+    def _fetch_one(self, file_path: str) -> tuple[str, str | None]:
+        encoded_path = quote(file_path, safe="")
+        url = (
+            f"{self.API}/projects/{self.project_id}"
+            f"/repository/files/{encoded_path}/raw"
+        )
 
+        try:
             response = self.session.get(
                 url,
                 params={"ref": self.ref},
-                timeout=30,
+                timeout=self.TIMEOUT,
             )
-
             if response.status_code == 404:
-                continue
-
+                return file_path, None
             response.raise_for_status()
-            self.contents.append((file_path, response.text))
+            return file_path, response.text
+        except requests.RequestException as e:
+            print(f"WARNING: не удалось скачать {file_path}: {e}")
+            self.failed.append(file_path)
+            return file_path, None
+
+    def _fetch_all_files(self):
+        """Один раз скачивает все файлы MR параллельно, порядок сохраняется."""
+        with ThreadPoolExecutor(max_workers=self.max_workers) as pool:
+            for file_path, text in pool.map(self._fetch_one, self.file_paths):
+                if text is not None:
+                    self.contents.append((file_path, text))
 
     def get_next_file(self) -> Path | None:
-        """
-        Записывает следующий (уже загруженный) файл в output_path
-        и возвращает путь к нему.
-
-        Возвращает None, когда файлы закончились.
-        """
         if self.current_index >= len(self.contents):
             return None
 
