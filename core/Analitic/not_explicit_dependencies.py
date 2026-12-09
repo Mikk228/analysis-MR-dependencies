@@ -1,39 +1,26 @@
+import re
 import sqlite3
 import sys
 from pathlib import Path
-import re
+
 project_root = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(project_root))
-from config.settings import skip_symbol
-from core.file_parser import MergeRequestFileReader
+
 from core.file_parser import MergeRequestFileReader
 from tree_sitter_language_pack import (
+    Pack,
     ProcessConfig,
-    StructureKind,
     detect_language_from_path,
     process,
-    Pack
 )
+
 pack = Pack.new()
-##db_path = "data/hyperkitty.sqlite3"
-##output_changed_file_path = "core/Analitic/merge_request_changed_file/chenged_file"
 
-db_path = Path(__file__).resolve().parent.parent.parent / "data" / "hyperkitty.sqlite3"
+db_path = project_root / "data" / "hyperkitty.sqlite3"
 output_path = Path(__file__).resolve().parent / "data" / "output_chenged_file.txt"
-connection = sqlite3.connect(db_path)
 
 
-
-def imortals_find(path, code):
-    language = detect_language_from_path(str(path))
-    if language is None:
-        return []
-
-    code_bytes = code.encode("utf-8")
-    tree = pack.parser(language).parse(code_bytes)
-    if tree is None:
-        raise ValueError("Не удалось разобрать код")
-
+def imortals_find(tree, code_bytes):
     imports = []
 
     def node_text(node):
@@ -93,38 +80,42 @@ def find_blocks(path, source):
             yield kind, item.name, start, end
 
 
-
 def main():
+    result = []
+    connection = sqlite3.connect(db_path)
+
     try:
         cursor = connection.execute(
-            "SELECT id FROM merge_requests ORDER BY id LIMIT 1 OFFSET 1"
+            "SELECT id FROM merge_requests ORDER BY id"
         )
-        row = cursor.fetchone()
-        if row is None:
-            print("В таблице меньше двух merge requests")
-            return None
 
-        mr_id = row[0]
-        dependencies = []
-        blocks = []
+        for (mr_id,) in cursor:
+            dependencies = []
+            blocks = []
 
-        with MergeRequestFileReader(mr_id, db_path, output_path) as reader:
-            while (saved_path := reader.get_next_file()) is not None:
-                source_path = reader.files[reader.current_index - 1]
-                formatted_code = saved_path.read_text(encoding="utf-8")
+            with MergeRequestFileReader(mr_id, db_path, output_path) as reader:
+                while (saved_path := reader.get_next_file()) is not None:
+                    source_path = reader.files[reader.current_index - 1]
+                    language = detect_language_from_path(str(source_path))
+                    if language is None:
+                        continue
 
-                dependencies.extend(imortals_find(source_path, formatted_code) or [])
+                    code_bytes = saved_path.read_bytes()
+                    tree = pack.parser(language).parse(code_bytes)
+                    dependencies.extend(imortals_find(tree, code_bytes))
 
-                for _, name, start, end in find_blocks(source_path, formatted_code):
-                    if name is not None:
-                        blocks.append([name, start, end])
+                    formatted_code = code_bytes.decode("utf-8")
+                    for _, name, start, end in find_blocks(source_path, formatted_code):
+                        if name is not None:
+                            blocks.append([name, start, end])
 
-        return [mr_id, dependencies, blocks]
+            result.append([mr_id, dependencies, blocks])
+
+        return result
     finally:
         connection.close()
 
 
 if __name__ == "__main__":
     result = main()
-    if result is not None:
-        print(result)
+    print(result)
