@@ -2,6 +2,7 @@ import re
 import sqlite3
 import sys
 from pathlib import Path
+from time import perf_counter
 
 project_root = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(project_root))
@@ -55,6 +56,7 @@ def imortals_find(tree, code_bytes):
             visit(child)
 
     visit(tree.root_node)
+
     return [
         Path(value).name if "/" in value else value
         for value in imports
@@ -93,21 +95,33 @@ def main():
             dependencies = []
             blocks = []
 
+            print(f"MR {mr_id}: скачиваю файлы", flush=True)
+            download_start = perf_counter()
+
             with MergeRequestFileReader(mr_id, db_path, output_path) as reader:
-                while (saved_path := reader.get_next_file()) is not None:
-                    source_path = reader.files[reader.current_index - 1]
-                    language = detect_language_from_path(str(source_path))
+                download_time = perf_counter() - download_start
+                print(
+                    f"  Скачано файлов: {len(reader.contents)} за {download_time:.2f} с",
+                    flush=True,
+                )
+
+                analysis_start = perf_counter()
+
+                for source_path, source_code in reader.contents:
+                    language = detect_language_from_path(source_path)
                     if language is None:
                         continue
 
-                    code_bytes = saved_path.read_bytes()
+                    code_bytes = source_code.encode("utf-8")
                     tree = pack.parser(language).parse(code_bytes)
                     dependencies.extend(imortals_find(tree, code_bytes))
 
-                    formatted_code = code_bytes.decode("utf-8")
-                    for _, name, start, end in find_blocks(source_path, formatted_code):
+                    for _, name, start, end in find_blocks(source_path, source_code):
                         if name is not None:
                             blocks.append([name, start, end])
+
+                analysis_time = perf_counter() - analysis_start
+                print(f"  Анализ: {analysis_time:.2f} с", flush=True)
 
             result.append([mr_id, dependencies, blocks])
 
