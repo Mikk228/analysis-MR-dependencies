@@ -42,10 +42,14 @@ class MergeRequestFileReader:
         self.iid = None
         self.ref = None
 
-        self.files = []
+        self.file_paths: list[str] = []
+        # Загруженное содержимое: список (путь в репозитории, текст)
+        self.contents: list[tuple[str, str]] = []
         self.current_index = 0
+        self.current_file: str | None = None
 
         self._initialize()
+        self._fetch_all_files()
 
     def _initialize(self):
         cur = self.conn.cursor()
@@ -87,23 +91,15 @@ class MergeRequestFileReader:
             (self.mr_id,),
         )
 
-        self.files = [
+        self.file_paths = [
             path
             for path, is_deleted in cur.fetchall()
             if not is_deleted
         ]
 
-    def get_next_file(self) -> Path | None:
-        """
-        Загружает следующий файл из MR,
-        перезаписывает output_path и возвращает его путь.
-
-        Возвращает None, когда файлы закончились.
-        """
-        while self.current_index < len(self.files):
-            file_path = self.files[self.current_index]
-            self.current_index += 1
-
+    def _fetch_all_files(self):
+        """Один раз скачивает содержимое всех файлов MR."""
+        for file_path in self.file_paths:
             encoded_path = quote(file_path, safe="")
             url = (
                 f"{self.API}/projects/{self.project_id}"
@@ -117,26 +113,29 @@ class MergeRequestFileReader:
             )
 
             if response.status_code == 404:
-                #print(f"SKIP (404): {file_path}")
                 continue
 
             response.raise_for_status()
+            self.contents.append((file_path, response.text))
 
-            self.output_path.parent.mkdir(
-                parents=True,
-                exist_ok=True,
-            )
+    def get_next_file(self) -> Path | None:
+        """
+        Записывает следующий (уже загруженный) файл в output_path
+        и возвращает путь к нему.
 
-            self.output_path.write_text(
-                response.text,
-                encoding="utf-8",
-            )
+        Возвращает None, когда файлы закончились.
+        """
+        if self.current_index >= len(self.contents):
+            return None
 
-            #print(f"Saved: {file_path} -> {self.output_path}")
+        file_path, text = self.contents[self.current_index]
+        self.current_index += 1
+        self.current_file = file_path
 
-            return self.output_path
+        self.output_path.parent.mkdir(parents=True, exist_ok=True)
+        self.output_path.write_text(text, encoding="utf-8")
 
-        return None
+        return self.output_path
 
     def close(self):
         self.conn.close()
