@@ -1,6 +1,7 @@
 import sqlite3
 import sys
 from pathlib import Path
+import re
 project_root = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(project_root))
 from config.settings import skip_symbol
@@ -24,34 +25,53 @@ connection = sqlite3.connect(db_path)
 
 
 def imortals_find(path, code):
-    imports = []
     language = detect_language_from_path(str(path))
     if language is None:
-        return
+        return []
+
     code_bytes = code.encode("utf-8")
     tree = pack.parser(language).parse(code_bytes)
     if tree is None:
         raise ValueError("Не удалось разобрать код")
-    def visit(node):
-        kind = node.type
-        if kind == "import_statement":
-            target = node
-        elif kind == "import_from_statement":
-            target = node.child_by_field_name("module_name")
-        elif kind == "preproc_include":
-            target = node.child_by_field_name("path")
-        else:
-            target = None
 
-        if target is not None:
-            text = code_bytes[target.start_byte:target.end_byte]
-            #print(path, " ", "import", kind, "->", text.decode("utf-8"))
-            imports.append(text.decode("utf-8"))
+    imports = []
+
+    def node_text(node):
+        return code_bytes[node.start_byte:node.end_byte].decode("utf-8")
+
+    def visit(node):
+        if node.type == "import_from_statement":
+            module = node.child_by_field_name("module_name")
+            if module is not None:
+                imports.append(node_text(module))
+
+        elif node.type == "preproc_include":
+            target = node.child_by_field_name("path")
+            if target is not None:
+                imports.append(node_text(target).strip('<>"'))
+
+        elif node.type == "import_statement":
+            source = node.child_by_field_name("source")
+            if source is not None:
+                imports.append(node_text(source).strip("'\""))
+            elif node_text(node).startswith("@import"):
+                for match in re.finditer(r"""(['"])(.*?)\1""", node_text(node)):
+                    imports.append(match.group(2))
+            else:
+                for child in node.named_children:
+                    if child.type == "aliased_import":
+                        child = child.child_by_field_name("name")
+                    if child is not None and child.type in ("dotted_name", "identifier"):
+                        imports.append(node_text(child))
+
         for child in node.named_children:
             visit(child)
-    visit(tree.root_node)
-    return imports
 
+    visit(tree.root_node)
+    return [
+        Path(value).name if "/" in value else value
+        for value in imports
+    ]
 
 
 def find_blocks(path, source):
