@@ -24,6 +24,7 @@ connection = sqlite3.connect(db_path)
 
 
 def imortals_find(path, code):
+    imports = []
     language = detect_language_from_path(str(path))
     if language is None:
         return
@@ -44,12 +45,12 @@ def imortals_find(path, code):
 
         if target is not None:
             text = code_bytes[target.start_byte:target.end_byte]
-            print("import", kind, "->", text.decode("utf-8"))
-
+            #print(path, " ", "import", kind, "->", text.decode("utf-8"))
+            imports.append(text.decode("utf-8"))
         for child in node.named_children:
             visit(child)
     visit(tree.root_node)
-
+    return imports
 
 
 
@@ -80,23 +81,30 @@ def main():
         )
         row = cursor.fetchone()
         if row is None:
-            print("В таблице нет merge requests")
-            return
+            print("В таблице меньше двух merge requests")
+            return None
+
         mr_id = row[0]
-        print(mr_id)
+        dependencies = []
+        blocks = []
+
         with MergeRequestFileReader(mr_id, db_path, output_path) as reader:
             while (saved_path := reader.get_next_file()) is not None:
                 source_path = reader.files[reader.current_index - 1]
-                formated_code = saved_path.read_text(encoding="utf-8")
-                blocks = list(find_blocks(source_path, formated_code))
-                if not blocks:
-                    continue
-                print (imortals_find(source_path, formated_code))
-                for kind, name, start, end in blocks:
-                    if not (kind =="Class" and name == None):
-                        print(f"{source_path}: {kind} {name}, строки {start}–{end}")
+                formatted_code = saved_path.read_text(encoding="utf-8")
+
+                dependencies.extend(imortals_find(source_path, formatted_code) or [])
+
+                for _, name, start, end in find_blocks(source_path, formatted_code):
+                    if name is not None:
+                        blocks.append([name, start, end])
+
+        return [mr_id, dependencies, blocks]
     finally:
         connection.close()
 
+
 if __name__ == "__main__":
-    main()
+    result = main()
+    if result is not None:
+        print(result)
