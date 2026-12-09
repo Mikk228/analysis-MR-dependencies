@@ -1,7 +1,7 @@
 import argparse
-import re
 import sqlite3
 import sys
+from contextlib import closing
 from pathlib import Path
 from time import perf_counter
 
@@ -22,46 +22,21 @@ db_path = project_root / "data" / "hyperkitty.sqlite3"
 output_path = Path(__file__).resolve().parent / "data" / "output_chenged_file.txt"
 
 
+results_db_path = output_path.parent / "mr_analysis.sqlite3"
+
+
 def imortals_find(tree, code_bytes):
     imports = []
 
-    def node_text(node):
-        return code_bytes[node.start_byte:node.end_byte].decode("utf-8")
-
     def visit(node):
-        if node.type == "import_from_statement":
-            module = node.child_by_field_name("module_name")
-            if module is not None:
-                imports.append(node_text(module))
-
-        elif node.type == "preproc_include":
-            target = node.child_by_field_name("path")
-            if target is not None:
-                imports.append(node_text(target).strip('<>"'))
-
-        elif node.type == "import_statement":
-            source = node.child_by_field_name("source")
-            if source is not None:
-                imports.append(node_text(source).strip("'\""))
-            elif node_text(node).startswith("@import"):
-                for match in re.finditer(r"""(['"])(.*?)\1""", node_text(node)):
-                    imports.append(match.group(2))
-            else:
-                for child in node.named_children:
-                    if child.type == "aliased_import":
-                        child = child.child_by_field_name("name")
-                    if child is not None and child.type in ("dotted_name", "identifier"):
-                        imports.append(node_text(child))
+        if node.type in ("import_from_statement", "preproc_include", "import_statement"):
+            imports.append(code_bytes[node.start_byte:node.end_byte].decode("utf-8"))
 
         for child in node.named_children:
             visit(child)
 
     visit(tree.root_node)
-
-    return [
-        Path(value).name if "/" in value else value
-        for value in imports
-    ]
+    return imports
 
 
 def find_blocks(path, source):
@@ -83,9 +58,33 @@ def find_blocks(path, source):
             yield kind, item.name, start, end
 
 
+def save_results(mr_id, rows):
+    results_db_path.parent.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(results_db_path)) as connection, connection:
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS mr_analysis_results (
+                mr_id INTEGER NOT NULL,
+                type TEXT NOT NULL,
+                text TEXT NOT NULL,
+                start_line INTEGER,
+                end_line INTEGER
+            )
+        """)
+        connection.execute("DELETE FROM mr_analysis_results WHERE mr_id = ?", (mr_id,))
+        connection.executemany(
+            """
+            INSERT INTO mr_analysis_results (mr_id, type, text, start_line, end_line)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            rows,
+        )
+
+
 def main(mr_id):
+    rows = []
     dependencies = []
     blocks = []
+    block_types = {"Function": "def", "Class": "class", "Method": "method"}
 
     print(f"MR {mr_id}: скачиваю файлы", flush=True)
     download_start = perf_counter()
@@ -106,15 +105,22 @@ def main(mr_id):
 
             code_bytes = source_code.encode("utf-8")
             tree = pack.parser(language).parse(code_bytes)
-            dependencies.extend(imortals_find(tree, code_bytes))
+            for import_text in imortals_find(tree, code_bytes):
+                dependencies.append(import_text)
+                rows.append((mr_id, "import", import_text, None, None))
 
-            for _, name, start, end in find_blocks(source_path, source_code):
+            lines = source_code.splitlines(keepends=True)
+            for kind, name, start, end in find_blocks(source_path, source_code):
                 if name is not None:
                     blocks.append([name, start, end])
+                    block_text = "".join(lines[start - 1:end]).rstrip("\r\n")
+                    rows.append((mr_id, block_types[kind], block_text, start, end))
 
         analysis_time = perf_counter() - analysis_start
         print(f"  Анализ: {analysis_time:.2f} с", flush=True)
 
+    save_results(mr_id, rows)
+    print(f"  Записано в SQLite: {len(rows)}")
     return [mr_id, dependencies, blocks]
 
 
