@@ -1,3 +1,4 @@
+import argparse
 import re
 import sqlite3
 import sys
@@ -82,54 +83,43 @@ def find_blocks(path, source):
             yield kind, item.name, start, end
 
 
-def main():
-    result = []
-    connection = sqlite3.connect(db_path)
+def main(mr_id):
+    dependencies = []
+    blocks = []
 
-    try:
-        cursor = connection.execute(
-            "SELECT id FROM merge_requests ORDER BY id"
+    print(f"MR {mr_id}: скачиваю файлы", flush=True)
+    download_start = perf_counter()
+
+    with MergeRequestFileReader(mr_id, db_path, output_path) as reader:
+        download_time = perf_counter() - download_start
+        print(
+            f"  Скачано файлов: {len(reader.contents)} за {download_time:.2f} с",
+            flush=True,
         )
 
-        for (mr_id,) in cursor:
-            dependencies = []
-            blocks = []
+        analysis_start = perf_counter()
 
-            print(f"MR {mr_id}: скачиваю файлы", flush=True)
-            download_start = perf_counter()
+        for source_path, source_code in reader.contents:
+            language = detect_language_from_path(source_path)
+            if language is None:
+                continue
 
-            with MergeRequestFileReader(mr_id, db_path, output_path) as reader:
-                download_time = perf_counter() - download_start
-                print(
-                    f"  Скачано файлов: {len(reader.contents)} за {download_time:.2f} с",
-                    flush=True,
-                )
+            code_bytes = source_code.encode("utf-8")
+            tree = pack.parser(language).parse(code_bytes)
+            dependencies.extend(imortals_find(tree, code_bytes))
 
-                analysis_start = perf_counter()
+            for _, name, start, end in find_blocks(source_path, source_code):
+                if name is not None:
+                    blocks.append([name, start, end])
 
-                for source_path, source_code in reader.contents:
-                    language = detect_language_from_path(source_path)
-                    if language is None:
-                        continue
+        analysis_time = perf_counter() - analysis_start
+        print(f"  Анализ: {analysis_time:.2f} с", flush=True)
 
-                    code_bytes = source_code.encode("utf-8")
-                    tree = pack.parser(language).parse(code_bytes)
-                    dependencies.extend(imortals_find(tree, code_bytes))
-
-                    for _, name, start, end in find_blocks(source_path, source_code):
-                        if name is not None:
-                            blocks.append([name, start, end])
-
-                analysis_time = perf_counter() - analysis_start
-                print(f"  Анализ: {analysis_time:.2f} с", flush=True)
-
-            result.append([mr_id, dependencies, blocks])
-
-        return result
-    finally:
-        connection.close()
+    return [mr_id, dependencies, blocks]
 
 
 if __name__ == "__main__":
-    result = main()
-    print(result)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("mr_id", type=int)
+    args = parser.parse_args()
+    print(main(args.mr_id))
