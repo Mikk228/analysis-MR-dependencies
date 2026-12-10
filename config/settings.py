@@ -44,4 +44,8 @@ word_marker = [
 skip_symbol =[
     "#",                        #Python
     "/"                         # C
-] 
+]
+explicit_dep_symbols = [        #Настраиваемо, изменить при желании
+    "!",
+    "#",
+]
