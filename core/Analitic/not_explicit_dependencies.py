@@ -5,8 +5,12 @@ from contextlib import closing
 from pathlib import Path
 from time import perf_counter
 
-project_root = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(project_root))
+if __package__:
+    from .mr_blocking import ANALYSIS_DB_PATH, OUTPUT_PATH, PROJECT_ROOT, SOURCE_DB_PATH
+else:
+    from mr_blocking import ANALYSIS_DB_PATH, OUTPUT_PATH, PROJECT_ROOT, SOURCE_DB_PATH
+
+sys.path.insert(0, str(PROJECT_ROOT))
 
 from core.file_parser import MergeRequestFileReader
 from tree_sitter_language_pack import (
@@ -17,13 +21,6 @@ from tree_sitter_language_pack import (
 )
 
 pack = Pack.new()
-
-db_path = project_root / "data" / "hyperkitty.sqlite3"
-output_path = Path(__file__).resolve().parent / "data" / "output_chenged_file.txt"
-
-
-results_db_path = output_path.parent / "mr_analysis.sqlite3"
-
 
 def imortals_find(tree, code_bytes):
     imports = []
@@ -59,10 +56,14 @@ def find_blocks(path, source):
 
 
 def save_results(mr_id, rows):
-    results_db_path.parent.mkdir(parents=True, exist_ok=True)
-    with closing(sqlite3.connect(results_db_path)) as connection, connection:
-        connection.execute("""
-            CREATE TABLE IF NOT EXISTS mr_analysis_results (
+    table_name = f'"mr_{int(mr_id)}"'
+    ANALYSIS_DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+    with closing(sqlite3.connect(ANALYSIS_DB_PATH)) as connection, connection:
+        connection.execute("BEGIN IMMEDIATE")
+        connection.execute(f"DROP TABLE IF EXISTS {table_name}")
+        connection.execute(f"""
+            CREATE TABLE {table_name} (
                 mr_id INTEGER NOT NULL,
                 type TEXT NOT NULL,
                 text TEXT NOT NULL,
@@ -70,10 +71,9 @@ def save_results(mr_id, rows):
                 end_line INTEGER
             )
         """)
-        connection.execute("DELETE FROM mr_analysis_results WHERE mr_id = ?", (mr_id,))
         connection.executemany(
-            """
-            INSERT INTO mr_analysis_results (mr_id, type, text, start_line, end_line)
+            f"""
+            INSERT INTO {table_name} (mr_id, type, text, start_line, end_line)
             VALUES (?, ?, ?, ?, ?)
             """,
             rows,
@@ -89,7 +89,7 @@ def main(mr_id):
     print(f"MR {mr_id}: скачиваю файлы", flush=True)
     download_start = perf_counter()
 
-    with MergeRequestFileReader(mr_id, db_path, output_path) as reader:
+    with MergeRequestFileReader(mr_id, SOURCE_DB_PATH, OUTPUT_PATH) as reader:
         download_time = perf_counter() - download_start
         print(
             f"  Скачано файлов: {len(reader.contents)} за {download_time:.2f} с",
@@ -120,7 +120,7 @@ def main(mr_id):
         print(f"  Анализ: {analysis_time:.2f} с", flush=True)
 
     save_results(mr_id, rows)
-    print(f"  Записано в SQLite: {len(rows)}")
+    print(f"  Записано в SQLite (mr_{mr_id}): {len(rows)}")
     return [mr_id, dependencies, blocks]
 
 

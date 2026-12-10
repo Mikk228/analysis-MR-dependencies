@@ -5,6 +5,13 @@ from contextlib import closing
 from pathlib import Path
 
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = SCRIPT_DIR.parents[1]
+SOURCE_DB_PATH = PROJECT_ROOT / "data" / "hyperkitty.sqlite3"
+ANALYSIS_DB_PATH = SCRIPT_DIR / "data" / "mr_analysis.sqlite3"
+OUTPUT_PATH = SCRIPT_DIR / "data" / "output_chenged_file.txt"
+
+
 MR_TABLE = re.compile(r"mr_(\d+)")
 HUNK = re.compile(r"@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@")
 BLOCK_NAME = re.compile(
@@ -117,10 +124,9 @@ def analyze(analysis_path, source_path):
 
 
 if __name__ == "__main__":
-    script_dir = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser()
-    parser.add_argument("--analysis-db", type=Path, default=script_dir / "data" / "mr_analysis.sqlite3")
-    parser.add_argument("--source-db", type=Path, default=script_dir.parents[1] / "data" / "hyperkitty.sqlite3")
+    parser.add_argument("--analysis-db", type=Path, default=ANALYSIS_DB_PATH)
+    parser.add_argument("--source-db", type=Path, default=SOURCE_DB_PATH)
     args = parser.parse_args()
 
     for mr_id, blocked in analyze(args.analysis_db, args.source_db):
