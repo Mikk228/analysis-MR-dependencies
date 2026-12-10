@@ -1,8 +1,10 @@
 import argparse
+import ast
 import re
 import sqlite3
 from contextlib import closing
 from pathlib import Path
+from textwrap import dedent
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -18,6 +20,7 @@ BLOCK_NAME = re.compile(
     r"\b(?:class|def|function)\s+(?:self\.|[\w:]+::)?(\w+)"
 )
 METHOD_NAME = re.compile(r"^\s*(?:(?:async|static|public|private|protected)\s+)*(\w+)\s*\(")
+CALL_NAME = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
 IDENTIFIER = re.compile(r"\b[A-Za-z_]\w*\b")
 
 
@@ -26,6 +29,25 @@ def imported_names(text):
     return set(IDENTIFIER.findall(text)) - {
         "from", "import", "include", "require", "require_relative", "use",
     }
+
+
+def called_names(text):
+    try:
+        tree = ast.parse(dedent(text))
+    except SyntaxError:
+        # The database also contains Ruby and other non-Python blocks.
+        lines = text.splitlines()
+        body = "\n".join(line for line in lines[1:] if BLOCK_NAME.match(line.lstrip()) is None)
+        return set(CALL_NAME.findall(body))
+
+    names = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            if isinstance(node.func, ast.Name):
+                names.add(node.func.id)
+            elif isinstance(node.func, ast.Attribute):
+                names.add(node.func.attr)
+    return names
 
 
 def changed_hunks(diff):
@@ -107,8 +129,15 @@ def analyze(analysis_path, source_path):
                 earlier_symbols = set()
                 results = []
                 for mr_id in mr_ids:
-                    imports = analysis.execute(f'SELECT text FROM "mr_{mr_id}" WHERE type = ?', ("import",))
-                    blocked = any(imported_names(text) & earlier_symbols for (text,) in imports)
+                    entries = analysis.execute(
+                        f'SELECT type, text FROM "mr_{mr_id}" '
+                        "WHERE type IN ('import', 'class', 'def', 'function', 'method')"
+                    )
+                    blocked = any(
+                        (imported_names(text) if kind == "import" else called_names(text))
+                        & earlier_symbols
+                        for kind, text in entries
+                    )
                     results.append((mr_id, int(blocked)))
                     earlier_symbols.update(changed_symbols(analysis, source, mr_id))
 
