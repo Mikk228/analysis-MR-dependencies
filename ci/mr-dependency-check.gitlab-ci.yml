@@ -1,0 +1,56 @@
+# Шаблон для подключения в проект, MR которого нужно защищать:
+#
+#   include:
+#     - project: 'group/mr-dependency-guard'   # репозиторий с этим инструментом
+#       ref: main                              # лучше тег, например v0.1.0
+#       file: '/ci/mr-dependency-check.gitlab-ci.yml'
+#
+#   variables:
+#     MR_GUARD_IMAGE: registry.example.com/group/mr-dependency-guard:latest
+#
+# Обязательно: CI/CD variable MR_GUARD_TOKEN (masked) - Project Access Token.
+# Чтобы красная проверка реально блокировала слияние:
+#   Settings -> Merge requests -> «Pipelines must succeed».
+
+variables:
+  MR_GUARD_IMAGE: "registry.gitlab.com/CHANGE_ME/mr-dependency-guard:latest"
+  MR_GUARD_EXPLICIT: "block"      # block | warn | off - ссылки !N в описании MR
+  MR_GUARD_COMMENT: "0"           # 1 - писать статус комментарием в MR (токену нужен scope api)
+
+mr-dependency-check:
+  stage: test
+  image: $MR_GUARD_IMAGE
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  variables:
+    GIT_STRATEGY: none            # код проекта не нужен: файлы берутся через API
+  script:
+    - python -m core.ci check
+  cache:
+    key: "mr-guard-$CI_PROJECT_ID"
+    paths:
+      - .mr-guard/analysis.sqlite3   # кеш разбора: повторные запуски скачивают только изменившиеся MR
+  artifacts:
+    when: always
+    expire_in: 1 week
+    paths:
+      - .mr-guard/report.json
+      - .mr-guard/report.md
+    reports:
+      junit: .mr-guard/junit.xml     # результат виден во вкладке Tests в MR
+  allow_failure:
+    exit_codes: 2                    # сбой самого инструмента (сеть, токен) = предупреждение, а не блок слияний
+  interruptible: true
+
+# После слияния в целевую ветку перезапускаем красные проверки остальных открытых MR:
+# зависимость могла исчезнуть. Токену нужен scope api и роль Developer.
+mr-dependency-retrigger:
+  stage: .post
+  image: $MR_GUARD_IMAGE
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - python -m core.ci retrigger
+  allow_failure: true
