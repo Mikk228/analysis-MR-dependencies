@@ -55,11 +55,12 @@ def find_blocks(path, source):
             yield kind, item.name, start, end
 
 
-def save_results(mr_id, rows):
+def save_results(mr_id, rows, analysis_db_path=ANALYSIS_DB_PATH):
+    analysis_db_path = Path(analysis_db_path)
     table_name = f'"mr_{int(mr_id)}"'
-    ANALYSIS_DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    analysis_db_path.parent.mkdir(parents=True, exist_ok=True)
 
-    with closing(sqlite3.connect(ANALYSIS_DB_PATH)) as connection, connection:
+    with closing(sqlite3.connect(analysis_db_path)) as connection, connection:
         connection.execute("BEGIN IMMEDIATE")
         connection.execute(f"DROP TABLE IF EXISTS {table_name}")
         connection.execute(f"""
@@ -80,7 +81,17 @@ def save_results(mr_id, rows):
         )
 
 
-def main(mr_id):
+def main(
+    mr_id,
+    source_db_path=SOURCE_DB_PATH,
+    analysis_db_path=ANALYSIS_DB_PATH,
+    output_path=OUTPUT_PATH,
+):
+    """Скачивает файлы MR и сохраняет его импорты/блоки в таблицу mr_<id>.
+
+    Пути необязательны: по умолчанию - прежние константы, поэтому старые
+    вызовы main(mr_id) работают как раньше. CI передает свои пути.
+    """
     rows = []
     dependencies = []
     blocks = []
@@ -89,7 +100,13 @@ def main(mr_id):
     print(f"MR {mr_id}: скачиваю файлы", flush=True)
     download_start = perf_counter()
 
-    with MergeRequestFileReader(mr_id, SOURCE_DB_PATH, OUTPUT_PATH) as reader:
+    # Качаем только то, что tree-sitter умеет разбирать (без картинок, .po и т.п.)
+    with MergeRequestFileReader(
+        mr_id,
+        source_db_path,
+        output_path,
+        path_filter=lambda path: detect_language_from_path(path) is not None,
+    ) as reader:
         download_time = perf_counter() - download_start
         print(
             f"  Скачано файлов: {len(reader.contents)} за {download_time:.2f} с",
@@ -119,7 +136,7 @@ def main(mr_id):
         analysis_time = perf_counter() - analysis_start
         print(f"  Анализ: {analysis_time:.2f} с", flush=True)
 
-    save_results(mr_id, rows)
+    save_results(mr_id, rows, analysis_db_path)
     print(f"  Записано в SQLite (mr_{mr_id}): {len(rows)}")
     return [mr_id, dependencies, blocks]
 
