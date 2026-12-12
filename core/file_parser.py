@@ -1,5 +1,6 @@
 import os
 import sqlite3
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote
@@ -19,7 +20,18 @@ class MergeRequestFileReader:
         db_path: Path | str | None = None,
         output_path: Path | str = "output.txt",
         max_workers: int = 4,
+        path_filter: Callable[[str], bool] | None = None,
     ):
+        # URL API берется из окружения (в GitLab CI это CI_API_V4_URL),
+        # иначе gitlab.com. Так работает и со self-hosted GitLab.
+        self.API = (
+            os.getenv("GITLAB_API_URL")
+            or os.getenv("CI_API_V4_URL")
+            or type(self).API
+        )
+        # Если задан - скачиваются только файлы, для которых фильтр вернул True
+        # (например, только те, язык которых умеет разбирать tree-sitter).
+        self.path_filter = path_filter
         self.mr_id = mr_id
         self.db_path = (
             Path(db_path)
@@ -117,7 +129,7 @@ class MergeRequestFileReader:
         self.file_paths = [
             path
             for path, is_deleted in cur.fetchall()
-            if not is_deleted
+            if not is_deleted and (self.path_filter is None or self.path_filter(path))
         ]
 
     def _fetch_one(self, file_path: str) -> tuple[str, str | None]:
