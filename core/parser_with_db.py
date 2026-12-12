@@ -19,8 +19,8 @@ from models import Actor, ChangedFile, MergeRequest, Project
 load_dotenv(PROJECT_DIR / ".env")
 
 GITLAB_TOKEN = os.getenv("GITLAB_TOKEN")
-GITLAB_URL = "https://gitlab.com/api/v4"
-PROJECT_ID = "44426042"
+GITLAB_URL = os.getenv("GITLAB_API_URL") or os.getenv("CI_API_V4_URL") or "https://gitlab.com/api/v4"
+PROJECT_ID = os.getenv("GITLAB_PROJECT_ID") or os.getenv("CI_PROJECT_ID") or "44426042"
 
 HEADERS = {
     "PRIVATE-TOKEN": GITLAB_TOKEN,
