@@ -1,4 +1,5 @@
 import argparse
+import re
 import sqlite3
 import sys
 from contextlib import closing
@@ -6,9 +7,9 @@ from pathlib import Path
 from time import perf_counter
 
 if __package__:
-    from .mr_blocking import ANALYSIS_DB_PATH, OUTPUT_PATH, PROJECT_ROOT, SOURCE_DB_PATH
+    from .mr_blocking import ANALYSIS_DB_PATH, OUTPUT_PATH, PROJECT_ROOT, SOURCE_DB_PATH, imported_names
 else:
-    from mr_blocking import ANALYSIS_DB_PATH, OUTPUT_PATH, PROJECT_ROOT, SOURCE_DB_PATH
+    from mr_blocking import ANALYSIS_DB_PATH, OUTPUT_PATH, PROJECT_ROOT, SOURCE_DB_PATH, imported_names
 
 sys.path.insert(0, str(PROJECT_ROOT))
 
@@ -22,18 +23,26 @@ from tree_sitter_language_pack import (
 
 pack = Pack.new()
 
+IMPORT_TYPES = {
+    "import_statement", "import_from_statement", "preproc_include",
+    "import_declaration", "use_declaration", "namespace_use_declaration",
+}
+CALL_TYPES = {"call", "call_expression", "method_invocation", "function_call_expression",
+              "member_call_expression", "new_expression", "object_creation_expression"}
+
+
+def reference_nodes(root, types=IMPORT_TYPES | CALL_TYPES):
+    stack = [root]
+    while stack:
+        node = stack.pop()
+        if node.type in types:
+            yield node
+        stack.extend(reversed(node.named_children))
+
+
 def imortals_find(tree, code_bytes):
-    imports = []
-
-    def visit(node):
-        if node.type in ("import_from_statement", "preproc_include", "import_statement"):
-            imports.append(code_bytes[node.start_byte:node.end_byte].decode("utf-8"))
-
-        for child in node.named_children:
-            visit(child)
-
-    visit(tree.root_node)
-    return imports
+    return [code_bytes[node.start_byte:node.end_byte].decode("utf-8")
+            for node in reference_nodes(tree.root_node, IMPORT_TYPES)]
 
 
 def find_blocks(path, source):
@@ -53,6 +62,34 @@ def find_blocks(path, source):
             start = span.start_line + 1
             end = span.end_line + int(span.end_column > 0)
             yield kind, item.name, start, end
+
+
+def tree_nodes(path, source, language):
+    for _, name, start, end in find_blocks(path, source):
+        if name:
+            yield "block", name, start, end
+
+    root = pack.parser(language).parse(source.encode()).root_node
+    for node in reference_nodes(root):
+        start, end = node.start_point.row + 1, node.end_point.row + 1
+        if node.type in CALL_TYPES:
+            func = next((node.child_by_field_name(field) for field in
+                         ("function", "method", "name", "constructor", "type")
+                         if node.child_by_field_name(field)), None)
+            if func is None:
+                continue
+            name = re.search(r"(\w+)$", func.text.decode())
+            if not name:
+                continue
+            if name[1] not in {"require", "require_relative", "include"}:
+                line = func.end_point.row + 1
+                yield "call", name[1], line, line
+                continue
+        text = node.text.decode()
+        for module in re.findall(r"""["'<`]([^"'<>\s`]+)["'>`]""", text):
+            yield "module", module, start, end
+        for name in imported_names(re.sub(r"""["'<`].*?["'>`]""", "", text)):
+            yield "import", name, start, end
 
 
 def save_results(mr_id, rows, analysis_db_path=ANALYSIS_DB_PATH):

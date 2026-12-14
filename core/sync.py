@@ -1,13 +1,14 @@
 """Синхронизация индекса открытых MR одного проекта с GitLab."""
 import json
 
+from core.collector import oldest_first
 from core.index import analyze_file
 
 
 def snapshot(client, project):
     items = client.list_open_mrs(project)
     result = {}
-    for item in sorted(items, key=lambda x: (x["created_at"], x["id"])):
+    for item in oldest_first(items):
         iid = item["iid"]
         mr = client.get_mr(project, iid)
         refs = mr.get("diff_refs") or {}
