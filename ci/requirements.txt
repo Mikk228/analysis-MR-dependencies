@@ -1,0 +1,4 @@
+requests
+python-dotenv
+urllib3
+tree-sitter-language-pack==2.1.0

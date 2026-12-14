@@ -1,5 +1,3 @@
-requests
+-r ci/requirements.txt
 pandas
-python-dotenv
 SQLAlchemy
-urllib3
