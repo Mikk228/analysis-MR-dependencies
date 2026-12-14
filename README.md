@@ -1,5 +1,7 @@
 # MR Guard для GitLab
 
+[![Tests](https://github.com/Mikk228/analysis-MR-dependencies/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Mikk228/analysis-MR-dependencies/actions/workflows/tests.yml)
+
 MR Guard проверяет зависимости между открытыми merge request (MR) одного проекта.
 Если проверка находит зависимость, job `mr-dependency-check` завершается с ошибкой.
 Чтобы GitLab запретил слияние, включите [Pipelines must succeed](https://docs.gitlab.com/user/project/merge_requests/auto_merge/).
