@@ -1,0 +1,30 @@
+name: Language support
+description: Request a new language or a parser construct that is not supported yet.
+title: "[Language] "
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language, version, and file extensions
+      placeholder: "Kotlin 2.x, .kt and .kts"
+    validations:
+      required: true
+  - type: textarea
+    id: provider
+    attributes:
+      label: Example definition in the earlier MR
+      description: Give a file path and a small, invented function, method, or class.
+    validations:
+      required: true
+  - type: textarea
+    id: consumer
+    attributes:
+      label: Example use in the later MR
+      description: Show an import, include, or call that should cause a block.
+    validations:
+      required: true
+  - type: textarea
+    id: independent
+    attributes:
+      label: Example that should pass
+      description: Show a similar reference that should remain independent.
