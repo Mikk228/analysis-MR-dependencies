@@ -34,6 +34,10 @@ def RunNotExplicitDep(
     return completed.returncode
 
 
+def oldest_first(items):
+    return sorted(items, key=lambda item: (item.get("created_at", ""), item["id"]))
+
+
 def SyncProject(
     client: GitLabClient,
     project: str | int,
@@ -46,10 +50,7 @@ def SyncProject(
     project_id = project_data["id"]
     project_path = project_data["path_with_namespace"]
 
-    open_mrs = sorted(
-        client.list_open_mrs(project_id, limit=limit),
-        key=lambda item: item["id"],
-    )
+    open_mrs = oldest_first(client.list_open_mrs(project_id, limit=limit))
     log.info("%s: открытых MR: %d", project_path, len(open_mrs))
 
     result = SyncResult(project_id=project_id, project_path=project_path)

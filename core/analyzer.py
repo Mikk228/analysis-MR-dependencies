@@ -13,12 +13,12 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-load_dotenv(PROJECT_ROOT / ".env")
-
 from core.Analitic import mr_blocking
 from core.Analitic import not_explicit_dependencies as extractor
 from core.collector import SyncProject
 from core.gitlab import GitLabClient
+from core.guard import evaluate
+from core.sync import snapshot, sync
 
 EXIT_OK, EXIT_BLOCKED, EXIT_ERROR = 0, 1, 2
 log = logging.getLogger("mr-sync")
@@ -41,16 +41,33 @@ def check_mr(mr_id: int) -> dict:
         "blocks_found": len(blocks),
     }
 
+
+def gitlab_api_url() -> str:
+    return os.getenv("CI_API_V4_URL") or os.getenv("GITLAB_API_URL") or "https://gitlab.com/api/v4"
+
+
+def check_project(client: GitLabClient, project: int, cache: Path, *,
+                  iid: int | None = None, sha: str | None = None, mode: str = "block") -> list[dict]:
+    """Проверить открытые MR проекта или один MR по его локальному номеру."""
+    mrs = snapshot(client, project)
+    if iid is not None:
+        if iid not in mrs:
+            raise ValueError(f"!{iid} отсутствует среди открытых MR")
+        if sha and sha != mrs[iid]["sha"]:
+            raise ValueError(f"!{iid} — pipeline устарел, запустите на актуальном SHA")
+    with contextlib.closing(sqlite3.connect(cache)) as db:
+        index = sync(db, client, project, mrs)
+    return [r for r in evaluate(mrs, index, mode) if iid is None or iid == r["iid"]]
+
+
 def run_sync(args: argparse.Namespace) -> int:
     token = os.getenv("GITLAB_TOKEN", "")
     if not token:
         log.warning("GITLAB_TOKEN не задан: приватные проекты не откроются, лимиты запросов ниже")
 
-    client = GitLabClient(
-        api_url=os.getenv("GITLAB_API_URL") or os.getenv("CI_API_V4_URL") or "https://gitlab.com",
-        token=token,
-    )
-    result = SyncProject(client, args.project, limit=args.limit)
+    client = GitLabClient(gitlab_api_url(), token)
+    with contextlib.closing(client.session):
+        result = SyncProject(client, args.project, limit=args.limit)
     log.info(
         "Готово: обработано MR: %d, ошибок: %d, время: %.1f с",
         len(result.processed_ids),
@@ -67,6 +84,7 @@ def _error(args: argparse.Namespace, message: str) -> int:
     return EXIT_ERROR
 
 def main(argv: list[str] | None = None) -> int:
+    load_dotenv(PROJECT_ROOT / ".env")
     parser = argparse.ArgumentParser()
     parser.add_argument("mr_id", type=int, nargs="?")
     parser.add_argument("--json", action="store_true")

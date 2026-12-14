@@ -51,7 +51,7 @@ class GitLabClient:
         url = f"{self.api_url}/{path.lstrip('/')}"
         for attempt in range(self.max_retries + 1):
             try:
-                resp = self.session.get(url, params=params, timeout=self.timeout)
+                resp = self.session.get(url, params=params, timeout=self.timeout, allow_redirects=False)
             except requests.RequestException as exc:
                 if attempt == self.max_retries:
                     raise GitLabError(0, url, str(exc)) from exc
@@ -65,7 +65,7 @@ class GitLabClient:
                 time.sleep(wait)
                 continue
 
-            if resp.status_code >= 400:
+            if resp.status_code >= 300:
                 raise GitLabError(resp.status_code, url, resp.text)
             return resp
         raise GitLabError(0, url, "retries exhausted")  # pragma: no cover
@@ -110,4 +110,27 @@ class GitLabClient:
         except GitLabError as exc:
             if exc.status != 404:
                 raise
-            return self.get(f"{base}/changes").get("changes", [])
+            result = self.get(f"{base}/changes")
+            if result.get("overflow"):
+                raise GitLabError(422, base, "diff overflow")
+            return result["changes"]
+
+    def raw_file(self, project: int, path: str, sha: str) -> str:
+        url = f"projects/{project}/repository/files/{quote(path, safe='')}/raw"
+        return self._request(url, {"ref": sha}).content.decode("utf-8-sig")
+
+    def retry_failed_checks(self, project: int) -> None:
+        for item in self.list_open_mrs(project):
+            mr = self.get_mr(project, item["iid"])
+            pipeline = mr.get("head_pipeline") or {}
+            if pipeline.get("project_id") != project or pipeline.get("status") != "failed":
+                continue
+            path = f"projects/{project}/pipelines/{pipeline['id']}/jobs"
+            for job in self.paginate(path, {"scope[]": "failed"}):
+                if job["name"] == "mr-dependency-check" and job["status"] == "failed":
+                    url = f"{self.api_url}/projects/{project}/jobs/{job['id']}/retry"
+                    response = self.session.post(url, timeout=self.timeout, allow_redirects=False)
+                    if not 200 <= response.status_code < 300:
+                        raise GitLabError(response.status_code, url)
+                    print(f"Повтор проверки !{item['iid']}")
+                    break
