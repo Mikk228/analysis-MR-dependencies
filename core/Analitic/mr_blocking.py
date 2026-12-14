@@ -2,8 +2,10 @@ import argparse
 import ast
 import re
 import sqlite3
+from bisect import bisect_left, bisect_right
+from collections import defaultdict
 from contextlib import closing
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from textwrap import dedent
 
 
@@ -40,14 +42,16 @@ def called_names(text):
         body = "\n".join(line for line in lines[1:] if BLOCK_NAME.match(line.lstrip()) is None)
         return set(CALL_NAME.findall(body))
 
-    names = set()
+    return {name for name, _ in python_calls(tree)}
+
+
+def python_calls(tree):
     for node in ast.walk(tree):
         if isinstance(node, ast.Call):
             if isinstance(node.func, ast.Name):
-                names.add(node.func.id)
+                yield node.func.id, node.func.end_lineno
             elif isinstance(node.func, ast.Attribute):
-                names.add(node.func.attr)
-    return names
+                yield node.func.attr, node.func.end_lineno
 
 
 def changed_hunks(diff):
@@ -68,6 +72,28 @@ def changed_hunks(diff):
             elif line.startswith("-"):
                 deletions.append(line_number)
         yield additions, deletions, context
+
+
+def touches_change(hunks, start, end, *, block=True, block_lines=None):
+    """В старой БД нет путей, поэтому дополнительно сверяем текст блока."""
+    def matches(lines):
+        # Строки внутри одного hunk уже отсортированы по номеру.
+        for pos in range(bisect_left(lines, (start,)), len(lines)):
+            n, line = lines[pos]
+            if n > end:
+                break
+            if line.strip() and (block_lines is None or block_lines.get(n) == line):
+                return True
+        return False
+
+    for additions, deletions, context in hunks:
+        if matches(additions):
+            return True
+        pos = bisect_right(deletions, start)
+        if block and pos < len(deletions) and deletions[pos] <= end:
+            if block_lines is None or matches(context):
+                return True
+    return False
 
 
 def changed_symbols(analysis, source, mr_id):
@@ -94,24 +120,63 @@ def changed_symbols(analysis, source, mr_id):
             continue
         block_lines = dict(enumerate(text.split("\n"), start))
 
-        for additions, deletions, context in hunks:
-            # Tables created by the collector have no source file path.
-            # Check line content as well as the number to avoid matching by number alone.
-            matching_addition = any(
-                start <= number <= end and line.strip() and block_lines.get(number) == line
-                for number, line in additions
-            )
-            matching_deletion = (
-                any(start < number <= end for number in deletions)
-                and any(
-                    start <= number <= end and line.strip() and block_lines.get(number) == line
-                    for number, line in context
-                )
-            )
-            if matching_addition or matching_deletion:
-                symbols.add(name[1])
-                break
+        if touches_change(hunks, start, end, block_lines=block_lines):
+            symbols.add(name[1])
     return symbols
+
+
+def module_matches(module, path):
+    file = PurePosixPath(path)
+    name = module.lstrip("./")
+    if not name:
+        return False
+    if "/" not in name and not name.endswith(file.suffix):
+        name = name.replace(".", "/")
+    candidates = [path, str(file.with_suffix(""))]
+    if file.stem in {"index", "__init__"}:
+        candidates.append(str(file.parent))
+    return any(candidate == name or candidate.endswith("/" + name) for candidate in candidates)
+
+
+def dependency_reasons(requests):
+    """Общий проход по MR от старых к новым для SQLite и GitLab CI.
+
+    Для каждого MR сначала проверяем ссылки, затем добавляем его определения.
+    Запись индекса содержит тип, имя, путь и строку.
+    """
+    earlier_symbols = defaultdict(list)
+    files = []
+    for mr_id, entries in requests:
+        reasons = set()
+        for kind, name, path, line in entries:
+            if kind in {"import", "call"}:
+                for other, location in earlier_symbols.get(name, ()):
+                    detail = f" ({location}) ← {path}:{line}" if path else ""
+                    reasons.add(f"!{other} — {name}{detail}")
+            if kind in {"module", "import"}:
+                for other, file in files:
+                    if module_matches(name, file):
+                        reasons.add(f"!{other} — файл {file} ← {path}:{line} ({name})")
+        yield mr_id, sorted(reasons)
+        for kind, name, path, line in entries:
+            if kind == "block":
+                earlier_symbols[name].append((mr_id, f"{path}:{line}"))
+            elif kind == "file":
+                files.append((mr_id, path))
+
+
+def database_entries(analysis, source, mr_id):
+    """Старые таблицы mr_<id> хранят текст блоков без путей к файлам."""
+    entries = []
+    for kind, text in analysis.execute(
+        f'SELECT type, text FROM "mr_{mr_id}" '
+        "WHERE type IN ('import', 'class', 'def', 'function', 'method')"
+    ):
+        names = imported_names(text) if kind == "import" else called_names(text)
+        ref = "import" if kind == "import" else "call"
+        entries.extend((ref, name, None, None) for name in names)
+    entries.extend(("block", name, None, None) for name in changed_symbols(analysis, source, mr_id))
+    return entries
 
 
 def analyze(analysis_path, source_path):
@@ -126,20 +191,8 @@ def analyze(analysis_path, source_path):
                     if (match := MR_TABLE.fullmatch(name)) is not None
                     and name == f"mr_{int(match[1])}"
                 )
-                earlier_symbols = set()
-                results = []
-                for mr_id in mr_ids:
-                    entries = analysis.execute(
-                        f'SELECT type, text FROM "mr_{mr_id}" '
-                        "WHERE type IN ('import', 'class', 'def', 'function', 'method')"
-                    )
-                    blocked = any(
-                        (imported_names(text) if kind == "import" else called_names(text))
-                        & earlier_symbols
-                        for kind, text in entries
-                    )
-                    results.append((mr_id, int(blocked)))
-                    earlier_symbols.update(changed_symbols(analysis, source, mr_id))
+                requests = ((mid, database_entries(analysis, source, mid)) for mid in mr_ids)
+                results = [(mid, int(bool(reasons))) for mid, reasons in dependency_reasons(requests)]
 
                 analysis.execute("""
                     CREATE TABLE IF NOT EXISTS mr_blocking (

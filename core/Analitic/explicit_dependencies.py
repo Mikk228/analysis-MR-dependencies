@@ -16,7 +16,7 @@ SOURCE_DB_PATH = PROJECT_ROOT / "data" / "hyperkitty.sqlite3"
 
 def build_pattern(symbols: list[str]) -> re.Pattern:
     escaped_symbols = "".join(re.escape(sym) for sym in symbols)
-    return re.compile(rf"(?:^|\s)[{escaped_symbols}](\d+)\b")
+    return re.compile(rf"(?<![\w/.-])[{escaped_symbols}](\d+)\b")
 
 
 def find_mentioned_iids(description: str | None, symbols: list[str]) -> list[int]:
@@ -26,6 +26,17 @@ def find_mentioned_iids(description: str | None, symbols: list[str]) -> list[int
     pattern = build_pattern(symbols)
     found = pattern.findall(description)
     return sorted(set(int(num) for num in found))
+
+
+def explicit_links(mr):
+    description = mr.get("description") or ""
+    links = set(find_mentioned_iids(description, ["!"]))
+    url = mr.get("web_url", "")
+    if "/-/merge_requests/" in url:
+        project = url.split("/-/merge_requests/")[0]
+        pattern = re.escape(project) + r"/-/merge_requests/(\d+)\b"
+        links.update(int(iid) for iid in re.findall(pattern, description))
+    return sorted(links)
 
 
 def check_explicit_dependencies(mr_id: int, source_path: Path = SOURCE_DB_PATH) -> None:
