@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a crash, incorrect report, or CI integration problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a wrong blocking decision, use **Incorrect detection**.
+        Follow [SECURITY.md](https://github.com/Mikk228/analysis-MR-dependencies/blob/main/SECURITY.md) for security reports.
+        Remove credentials, internal URLs, and private code.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Commit or image tag, Python version, GitLab and Runner versions"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the command or job name and a small example with invented data.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual behavior
+      description: Include the exit code and relevant sanitized error, if available.
+    validations:
+      required: true

@@ -1,0 +1,47 @@
+name: Incorrect detection
+description: Report an unexpected block or a dependency that MR Guard missed.
+title: "[Detection] "
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic names and code. Do not upload a project database, real tokens, or private diffs.
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: What went wrong?
+      options:
+        - An independent MR was blocked
+        - A dependency was missed
+        - The reported MR, file, or line was wrong
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: MR Guard version and language
+      placeholder: "Commit or image tag, language, MR_GUARD_EXPLICIT setting"
+    validations:
+      required: true
+  - type: textarea
+    id: earlier
+    attributes:
+      label: Earlier MR
+      description: Include a file path and a minimal diff or relevant description.
+      placeholder: "MR !1 adds calculate_total() in billing/prices.py"
+    validations:
+      required: true
+  - type: textarea
+    id: later
+    attributes:
+      label: Later MR
+      description: Include a file path, added lines, and any explicit MR references.
+      placeholder: "MR !2 calls calculate_total() in orders/create.py"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Expected result and actual report
+      description: Which MR should pass or fail? Include the sanitized reason from report.md.
+    validations:
+      required: true

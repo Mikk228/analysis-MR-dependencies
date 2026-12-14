@@ -1,9 +1,16 @@
-# MR Guard для GitLab
+# MR Guard for GitLab
 
-MR Guard проверяет зависимости между открытыми merge request (MR) одного проекта.
-Если проверка находит зависимость, job `mr-dependency-check` завершается с ошибкой.
-Чтобы GitLab запретил слияние, включите [Pipelines must succeed](https://docs.gitlab.com/user/project/merge_requests/auto_merge/).
-Проверка не выдаёт и не отзывает одобрения ревьюеров.
+[![Tests](https://github.com/Mikk228/analysis-MR-dependencies/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Mikk228/analysis-MR-dependencies/actions/workflows/tests.yml)
+
+[Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
+
+MR Guard checks whether a GitLab merge request (MR) depends on another open MR in the same project.
+The `mr-dependency-check` job fails when it finds a dependency. Enable
+[Pipelines must succeed](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+to prevent merging when the check fails. Reviewer approvals stay under GitLab's control.
+
+For example, MR `!42` calls a function changed by `!17` and mentions `!23` in its description.
+The CLI currently reports reasons in Russian.
 
 ```text
 ## !42 — BLOCKED
@@ -11,16 +18,16 @@ MR Guard проверяет зависимости между открытыми
 - !23 — ссылка в описании
 ```
 
-Здесь `!17` меняет функцию `calculate_total`, а `!42` вызывает её на строке 31.
-В описании `!42` также упомянут открытый `!23`. После устранения обеих причин повторите проверку `!42`.
+The function definition is on line 12 of `billing/prices.py`. The caller is on line 31 of
+`orders/create.py`. Resolve both dependencies, then run the check again on `!42`.
 
-## Подключение к GitLab
+## Connect a GitLab project
 
-### 1. Соберите образ
+### 1. Build the image
 
-В корне репозитория анализатора выполните команды ниже. Подставьте адрес своего реестра
-и выберите тег. Для сборки нужен Docker с BuildKit и доступом к PyPI и грамматикам Tree-sitter.
-[Dockerfile](Dockerfile) загружает грамматики, затем без сети проверяет парсеры и запускает тесты.
+From the root of this repository, replace the example registry and tag with your own.
+The build needs Docker with BuildKit and access to PyPI and the Tree-sitter grammar downloads.
+The [Dockerfile](Dockerfile) downloads the grammars, then loads the parsers and runs the tests offline.
 
 ```sh
 IMAGE=registry.example.com/team/mr-guard:v0.1.0
@@ -30,11 +37,14 @@ docker run --rm --network none "$IMAGE" python -P -m core.ci --help
 docker push "$IMAGE"
 ```
 
-### 2. Подключите проверку в защищаемом проекте
+### 2. Add the CI template
 
-Скопируйте [шаблон](ci/mr-dependency-check.gitlab-ci.yml) в `ci/mr-dependency-check.gitlab-ci.yml`
-защищаемого проекта. Нужны этап `test` и Runner, который поддерживает `image`,
-может скачать образ и обратиться к API GitLab. В корневом `.gitlab-ci.yml` укажите тот же образ.
+Copy [the template](ci/mr-dependency-check.gitlab-ci.yml) to `ci/mr-dependency-check.gitlab-ci.yml`
+in the project you want to protect. The project needs a `test` stage and a Runner that supports
+`image`, can pull your image, and can reach the GitLab API.
+
+Use the same image tag in the project's root `.gitlab-ci.yml`. Merge the following entries
+with any existing `workflow`, `include`, and `variables` sections.
 
 ```yaml
 workflow:
@@ -51,93 +61,94 @@ variables:
   MR_GUARD_IMAGE: registry.example.com/team/mr-guard:v0.1.0
 ```
 
-Если в проекте уже есть `workflow`, `include` или `variables`, объедините их с примером.
-Правило для [MR pipeline](https://docs.gitlab.com/ci/pipelines/merge_request_pipelines/)
-должно быть в корневом файле. Второе правило примера отключает дублирующий push pipeline
-для ветки с открытым MR. Убедитесь, что нужные тесты этой ветки запускаются в MR pipeline.
-Проверьте итоговый файл вместе с подключённым шаблоном через [CI Lint](https://docs.gitlab.com/ci/yaml/lint/).
+GitLab requires a [merge request pipeline rule](https://docs.gitlab.com/ci/pipelines/merge_request_pipelines/)
+in the root file. The second rule prevents duplicate push pipelines for branches with open MRs.
+Check that your other required jobs still run in MR pipelines. Validate the combined configuration
+with [CI Lint](https://docs.gitlab.com/ci/yaml/lint/).
 
-### 3. Настройте доступ
+### 3. Configure access
 
-В **Settings → CI/CD → Variables** добавьте маскируемую переменную `MR_GUARD_TOKEN`.
-Для закрытого проекта подойдёт [Project Access Token](https://docs.gitlab.com/user/project/settings/project_access_tokens/)
-с ролью Reporter и правом [read_api](https://docs.gitlab.com/api/repository_files/).
-На GitLab.com такие токены доступны на Premium и Ultimate. Альтернатива — токен отдельной
-учётной записи с доступом на чтение только необходимых проектов. Проверьте доступ к MR,
-diff и файлам по SHA, в том числе в исходном проекте, если MR создан из форка.
+Add a masked `MR_GUARD_TOKEN` under **Settings → CI/CD → Variables**. For a private project,
+start with a [project access token](https://docs.gitlab.com/user/project/settings/project_access_tokens/)
+with the Reporter role and [read_api](https://docs.gitlab.com/api/repository_files/) scope.
+On GitLab.com, project access tokens require Premium or Ultimate. An alternative is a token for a
+dedicated account with read access limited to the required projects. Verify that it can read MRs,
+diffs, and files by commit SHA, including the source project for MRs from forks.
 
-**Используйте шаблон только в доверенных ветках.** Автор ветки может изменить CI,
-прочитать доступный job секрет или подменить общий кеш. [Маскирование](https://docs.gitlab.com/ci/variables/)
-не исключает эти риски. Для недоверенных веток и форков выполняйте обязательную проверку
-в отдельно управляемом окружении с собственными секретами и кешем.
-Проверьте доступность токена в MR pipeline до включения защиты слияния.
+**Use this template only with trusted branches and runners.** Contributors who can change CI
+configuration may read job secrets or alter the shared cache. [Masking variables](https://docs.gitlab.com/ci/variables/)
+alone cannot prevent this. For untrusted branches and forks, run the mandatory check in a separately
+controlled environment with its own secrets and cache. Verify that the token is available to the MR
+pipeline before enabling merge protection.
 
-### 4. Выберите первый запуск
+### 4. Run the first check
 
-| Состояние проекта | Действия |
-|---|---|
-| Открытых MR нет | Создайте первый MR. Job `mr-dependency-check` сама построит индекс. |
-| Уже есть открытые MR | Для общего отчёта выберите **Build → Pipelines → New pipeline** на ветке с шаблоном и задайте `MR_GUARD_AUDIT=1`. Job `mr-dependency-audit` проверит все открытые MR от старых к новым. |
+| Project state | First step |
+| --- | --- |
+| No open MRs | Open the first MR. The `mr-dependency-check` job builds the index automatically. |
+| Existing open MRs | For a project-wide report, select **Build → Pipelines → New pipeline** on a branch containing the template. Set `MR_GUARD_AUDIT=1` to run `mr-dependency-audit` from oldest to newest. |
 
-Аудит необязателен. Любая проверка строит индекс всех открытых MR, даже если кеш пуст.
-Аудит не меняет статусы существующих pipeline. Обновите старые ветки, чтобы в них
-появился шаблон, и запустите MR pipeline для каждой.
+The initial audit is optional. Every check builds or refreshes the index of all open MRs.
+An audit leaves existing pipeline statuses unchanged. Update older branches to include the template
+and run an MR pipeline for each one.
 
-### 5. Проверьте блокировку перед включением защиты
+### 5. Verify merge protection
 
-1. Создайте MR A с файлом `prices.py` и функцией `def calculate_total(): return 42`.
-2. В другой ветке от той же базы создайте MR B. В новом файле `order.py` добавьте
-   `from prices import calculate_total` и на следующей строке `total = calculate_total()`.
-3. Убедитесь, что проверка A прошла, а отчёт B указывает на A и показывает строки обоих файлов.
-4. Слейте A, обновите ветку B и запустите проверку B на актуальном SHA. Зависимость должна исчезнуть.
-5. В **Settings → Merge requests → Merge checks** включите **Pipelines must succeed**.
-   Ограничьте прямые push в целевую ветку и проверьте, что при красной проверке GitLab запрещает слияние.
+1. Open MR A and add `def calculate_total(): return 42` in a new file named `prices.py`.
+2. From the same base, open MR B. Add `from prices import calculate_total` and
+   `total = calculate_total()` on separate lines in a new file named `order.py`.
+3. Check that MR A passes and MR B identifies A as a dependency, with locations in both files.
+4. Merge A, update B, and run a pipeline on B's latest commit. Its dependency on A should disappear.
+5. Under **Settings → Merge requests → Merge checks**, enable **Pipelines must succeed**.
+   Restrict direct pushes to the target branch. Repeat the blocking case to verify that GitLab prevents the merge.
 
-## Как устроен анализ
+## How the check works
 
-1. [CLI](core/ci.py) передаёт в [анализатор](core/analyzer.py) проект и локальный номер MR.
-   Для `!42` это IID `42`. В CI команда `check` сверяет SHA исходной ветки с текущей вершиной MR.
-2. [Клиент GitLab](core/gitlab.py) и [синхронизация](core/sync.py) получают все открытые MR,
-   включая черновики и MR в другие целевые ветки. Для изменившихся ревизий загружаются diff
-   и содержимое поддерживаемых файлов по SHA. Закрытые и слитые MR исчезают из индекса.
-3. [Индексатор](core/index.py) и [парсер](core/Analitic/not_explicit_dependencies.py) находят
-   изменённые функции, методы и классы, добавленные вызовы, импорты и include, новые и переименованные файлы.
-   Кеш `.mr-guard/analysis.sqlite3` хранит имена, пути и номера строк. Старая выгрузка `data/hyperkitty.sqlite3` не нужна.
-4. [Алгоритм блокировки](core/Analitic/mr_blocking.py) сравнивает ссылки в коде с определениями
-   из более ранних MR. Заблокированный MR тоже участвует в следующих сравнениях.
-   [Явные ссылки](core/Analitic/explicit_dependencies.py) на открытые MR действуют в обоих направлениях
-   по времени. Учитываются даже обычные упоминания `!123` или полного URL MR этого проекта.
-   Ссылки на себя и задачи `#123` пропускаются.
-5. [Модуль проверки](core/guard.py) объединяет причины. `check` показывает результат одного MR,
-   `audit` выводит весь список и завершается с ошибкой, если заблокирован хотя бы один MR.
+1. The [CLI](core/ci.py) passes the project and MR number to the [analyzer](core/analyzer.py).
+   For `!42`, the project-local IID is `42`. In CI, `check` compares the source SHA with the current MR head.
+2. The [GitLab client](core/gitlab.py) and [synchronization code](core/sync.py) retrieve all open MRs,
+   including drafts and MRs targeting other branches. New or changed revisions trigger downloads of
+   diffs and supported files by SHA. Closed and merged MRs drop out of the index.
+3. The [indexer](core/index.py) and [parser](core/Analitic/not_explicit_dependencies.py) identify
+   changed functions, methods, and classes, added calls, imports and includes, and new or renamed files.
+   The SQLite cache at `.mr-guard/analysis.sqlite3` stores names, paths, and line numbers.
+   The CI workflow runs independently of the legacy `data/hyperkitty.sqlite3` export.
+4. The [blocking algorithm](core/Analitic/mr_blocking.py) compares code references with definitions
+   from earlier MRs. Blocked MRs can still provide definitions to later ones.
+   [Explicit links](core/Analitic/explicit_dependencies.py) can point to older or newer MRs.
+   Any mention of `!123` or the full URL of an open MR in this project can count, even in a comment
+   within the description. Self-references and issue numbers such as `#123` are ignored.
+5. The [guard](core/guard.py) combines the reasons. `check` reports one MR. `audit` lists all open MRs
+   and fails if any of them are blocked.
 
-## Результаты и повторная проверка
+## Results and retries
 
-| Код | Значение для `check` и `audit` | Что делать |
-|---|---|---|
-| `0` | Блокирующих зависимостей нет | Проверьте остальные обязательные тесты. |
-| `1` | Найдены зависимости | Изучите причины в отчёте. Слейте нужный MR или устраните зависимость, затем повторите проверку. |
-| `2` | Проверку не удалось завершить | Проверьте токен, доступ к файлам, полноту diff и SHA. Для устаревшего pipeline запустите новый на текущем коммите. |
+| Exit code | Meaning for `check` and `audit` | Next step |
+| --- | --- | --- |
+| `0` | No blocking dependencies | Review the other required tests. |
+| `1` | At least one dependency | Review the report. Merge the prerequisite MR or remove the dependency, then run the check again. |
+| `2` | Incomplete check | Check token access, diff limits, and the commit SHA. Start a new pipeline if the previous one is stale. |
 
-Обе ошибки приводят к падению job. Даже один недоступный MR может помешать проверке всего проекта.
-Шаблон сохраняет `.mr-guard/report.md` для чтения и `report.json` для автоматизации на неделю.
-Результаты из `.mr-guard/junit.xml` доступны во вкладке **Tests**. Для явных ссылок можно задать
-`MR_GUARD_EXPLICIT` со значением `block` (по умолчанию), `warn` или `off`. Проверки кода остаются включёнными.
+Both `1` and `2` fail the job. A single inaccessible MR can prevent the entire project check from completing.
+The template sets a one-week expiry for the human-readable `.mr-guard/report.md` and machine-readable
+`.mr-guard/report.json`. GitLab displays `.mr-guard/junit.xml` in **Tests**.
+Set `MR_GUARD_EXPLICIT` to `block` (default), `warn`, or `off` to control how description links
+affect the verdict. Code checks stay active in all three modes.
 
-Результат актуален на момент запуска. После закрытия MR или правки описания без push
-повторите `mr-dependency-check` вручную. Закрытие MR убирает его из индекса, но не переносит его код в целевую ветку.
+Results reflect the state at check time. If an MR closes or its description changes without a push,
+rerun `mr-dependency-check` manually. Closing an MR removes it from the index without bringing its
+code into the target branch.
 
-Для автоматического повтора после push в основную ветку задайте отдельный **protected, masked**
-`MR_GUARD_RETRY_TOKEN` с ролью Developer и правом `api` на защищённой основной ветке.
-Job `mr-dependency-retrigger` проверяет текущий pipeline каждого открытого MR.
-Если pipeline принадлежит проекту и завершился с ошибкой, job [повторяет](https://docs.gitlab.com/api/jobs/)
-только упавшую `mr-dependency-check`. Успешные проверки не перезапускаются.
-Ошибка самого `retrigger` не блокирует pipeline основной ветки.
+To retry failed checks after a push to the default branch, protect the branch and configure a separate
+**protected, masked** `MR_GUARD_RETRY_TOKEN` with the Developer role and `api` scope.
+The `mr-dependency-retrigger` job examines each open MR's current pipeline. If the pipeline belongs
+to the project and has failed, the job [retries](https://docs.gitlab.com/api/jobs/) only a failed
+`mr-dependency-check`. Successful checks stay unchanged. A retry job failure does not block the default branch pipeline.
 
-## Локальный запуск
+## Run locally
 
-Для запуска CLI и тестов достаточно Python 3.12 и [зависимостей CI](ci/requirements.txt).
-При первой загрузке грамматик Tree-sitter может потребоваться интернет.
+Use Python 3.12 and the [CI dependencies](ci/requirements.txt). Tree-sitter may need internet access
+to download grammars on first use.
 
 ```sh
 python3 -m venv .venv
@@ -146,29 +157,27 @@ python -m pip install -r ci/requirements.txt
 python -m unittest discover -s tests -b
 ```
 
-Передайте `MR_GUARD_TOKEN` через окружение. Для собственного GitLab задайте `GITLAB_API_URL`
-с окончанием `/api/v4`. По умолчанию используется `https://gitlab.com/api/v4`.
-Если `MR_GUARD_TOKEN` пуст, для чтения используется `GITLAB_TOKEN`.
-CLI не загружает [.env.example](.env.example) или `.env` автоматически.
+Set `MR_GUARD_TOKEN` in your environment. For self-managed GitLab, set `GITLAB_API_URL` to your
+API endpoint ending in `/api/v4`. The default is `https://gitlab.com/api/v4`.
+If `MR_GUARD_TOKEN` is empty, the read commands fall back to `GITLAB_TOKEN`.
+The CLI does not load [.env.example](.env.example) or `.env` automatically.
 
 ```sh
 python main.py audit --project 123
 python main.py check --project 123 --iid 42 --output .mr-guard
 ```
 
-Замените `123` числовым ID проекта, а `42` номером MR. Команды пишут отчёты в один
-каталог и при следующем запуске заменяют их. Задайте разные `--output`, если нужны оба отчёта.
+Replace `123` with the numeric project ID and `42` with the MR number. Each run overwrites the
+previous reports in the output directory. Use separate `--output` paths to keep both reports.
 
-## Ограничения и дальнейшая работа
+## Limitations and next steps
 
-- Сопоставление по имени и суффиксу пути может спутать одноимённые методы и модули.
-  Нет полного разрешения типов, алиасов и поиска скопированных фрагментов.
-  Для зависимости старого MR от нового укажите явную ссылку.
-- Python разбирается через AST, JavaScript, TypeScript, TSX, C/C++, Ruby, Go, Java,
-  Rust и PHP через Tree-sitter. Покрытие конструкций различается. Для остальных файлов
-  учитывается только новый путь. Удалённые файлы и исчезнувшие определения не анализируются.
-- На пилоте соберите примеры ложных срабатываний и добавьте тесты для языков проекта.
-  Автоматические тесты извлечения сейчас покрывают Python и JavaScript.
-- Чтобы обновлять уже успешные проверки после изменений в других MR, потребуется
-  обработчик событий GitLab. На больших проектах сначала измерьте время синхронизации
-  и число запросов к API, затем оцените необходимость отдельного сервиса индексации.
+- Matching by name and path suffix can confuse unrelated methods or modules. MR Guard does not
+  fully resolve types or aliases or detect copied code. Add an explicit link when an older MR depends on a newer one.
+- Python uses the built-in AST. JavaScript, TypeScript, TSX, C/C++, Ruby, Go, Java, Rust, and PHP use
+  Tree-sitter with varying coverage. Other file types contribute only new or renamed paths.
+  Deleted files and removed definitions are skipped.
+- Collect false positives during the pilot and add test cases for the project's languages.
+  Current extraction tests cover Python and JavaScript.
+- Refreshing successful checks after other MRs change would require a GitLab event handler.
+  For large projects, measure API traffic and synchronization time before moving the index to a separate service.
