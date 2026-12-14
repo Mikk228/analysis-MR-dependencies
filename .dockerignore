@@ -1,0 +1,8 @@
+**
+!ci/requirements.txt
+!config/settings.py
+!config/__init__.py
+!core/*.py
+!core/Analitic/*.py
+core/parser_with_db.py
+!tests/test_*.py

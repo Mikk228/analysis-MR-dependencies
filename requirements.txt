@@ -1,6 +1,3 @@
-requests
+-r ci/requirements.txt
 pandas
-python-dotenv
 SQLAlchemy
-urllib3
-tree-sitter-language-pack==2.1.0
