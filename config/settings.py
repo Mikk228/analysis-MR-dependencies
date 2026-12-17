@@ -1,3 +1,32 @@
+import os
+from pathlib import Path
+
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def data_dir() -> Path:
+    path = Path(os.getenv("DATA_DIR") or "data")
+    return PROJECT_ROOT / path
+
+
+def analysis_db_path(project_id: int) -> Path:
+    return data_dir() / "projects" / str(project_id) / "analysis.sqlite3"
+
+
+def reports_dir(project_id: int) -> Path:
+    return data_dir() / "reports" / str(project_id)
+
+
+def worker_count() -> int:
+    value = os.getenv("WORKER_COUNT", "").strip()
+    if not value:
+        return 4
+    if not value.isdecimal() or int(value) < 1:
+        raise ValueError("WORKER_COUNT должен быть целым числом больше нуля")
+    return int(value)
+
+
 word_marker = [
     "import",                 # Python, Java, JS/TS, Go, Kotlin, Swift, и др.
     "from",                   # Python: from package import name
