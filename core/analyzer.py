@@ -46,7 +46,7 @@ def gitlab_api_url() -> str:
     return os.getenv("CI_API_V4_URL") or os.getenv("GITLAB_API_URL") or "https://gitlab.com/api/v4"
 
 
-def check_project(client: GitLabClient, project: int, cache: Path, *,
+def check_project(client: GitLabClient, project: int, cache: Path | None = None, *,
                   iid: int | None = None, sha: str | None = None, mode: str = "block") -> list[dict]:
     """Проверить открытые MR проекта или один MR по его локальному номеру."""
     mrs = snapshot(client, project)
@@ -55,7 +55,15 @@ def check_project(client: GitLabClient, project: int, cache: Path, *,
             raise ValueError(f"!{iid} отсутствует среди открытых MR")
         if sha and sha != mrs[iid]["sha"]:
             raise ValueError(f"!{iid} — pipeline устарел, запустите на актуальном SHA")
+    # На сервере у каждого проекта своя база. CI передаёт путь к кешу сам.
+    server = cache is None
+    if server:
+        from storage.cache import configure_cache, prepare_cache
+        cache = prepare_cache(project)
+
     with contextlib.closing(sqlite3.connect(cache)) as db:
+        if server:
+            configure_cache(db)
         index = sync(db, client, project, mrs)
     return [r for r in evaluate(mrs, index, mode) if iid is None or iid == r["iid"]]
 
